@@ -1,0 +1,6 @@
+{
+  "name": "ZERA - The People and Planet Way",
+  "description": "An environmental and social initiative connecting travelers, nature, and communities through carbon-free tourism experiences that give back to both people and the planet.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

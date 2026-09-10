@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-deep-green: #071C11; /* Warm dark forest green background */
+  --color-soft-beige: #FAF6F0; /* Luxurious warm cream / ivory */
+  --color-muted-green: #153C25; /* Intermediate earth-forest green */
+  --color-darker-muted-green: #0C2819; /* Dark leaf pine shadow */
+  
+  /* Additional Earthy Colors for organic high-fidelity NGO palette */
+  --color-sand: #D9A05B; /* Pure organic golden brass / sand wheat */
+  --color-terracotta: #B95B42; /* Soft warm terracotta */
+  --color-forest: #0C2114; /* Deep moss forest card container */
+  --color-sage: #96AD9F; /* Soft atmospheric sage grey-green */
+  --color-obsidian: #031109; /* Deepest foliage shadow-black */
+  --color-charcoal-dark: #05160D; /* Subcard slate forest shade */
+
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+}
+
+/* Base custom styles to provide a rich, smooth theme scroll */
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-deep-green);
+  color: var(--color-soft-beige);
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar to match the modern premium theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-obsidian);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-forest);
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-terracotta);
+}
