@@ -111,7 +111,7 @@ const ContactPage: React.FC = () => {
                   </div>
                   <div>
                     <h3 className="font-sans text-sm font-bold text-soft-beige tracking-wide">Direct Operations Call</h3>
-                    <p className="text-xs text-soft-beige/70 leading-relaxed mt-1 font-mono font-bold text-sand">+250 788 123 456</p>
+                    <p className="text-xs text-soft-beige/70 leading-relaxed mt-1 font-mono font-bold text-sand">+250 784 325 750</p>
                   </div>
                 </div>
 
@@ -123,7 +123,7 @@ const ContactPage: React.FC = () => {
                   <div>
                     <h3 className="font-sans text-sm font-bold text-soft-beige tracking-wide">Email Desk Address</h3>
                     <p className="text-xs text-soft-beige/70 leading-relaxed mt-1">
-                      <a href="mailto:info@zeratours.org" className="text-sand underline hover:text-soft-beige transition-colors">info@zeratours.org</a>
+                      <a href="mailto:ZeroEmissionRestorationAlliance@gmail.com" className="text-sand underline hover:text-soft-beige transition-colors">ZeroEmissionRestorationAlliance@gmail.com</a>
                     </p>
                   </div>
                 </div>

@@ -124,11 +124,11 @@ const Footer: React.FC = () => {
             </li>
             <li className="flex gap-2.5 items-center">
               <Phone className="w-4 h-4 text-sage shrink-0" />
-              <span>+250 788 123 456</span>
+              <span>+250 784 325 750</span>
             </li>
             <li className="flex gap-2.5 items-center">
               <Mail className="w-4 h-4 text-sage shrink-0" />
-              <a href="mailto:info@zeratours.org" className="hover:text-sand transition-colors">info@zeratours.org</a>
+              <a href="mailto:ZeroEmissionRestorationAlliance@gmail.com" className="hover:text-sand transition-colors">ZeroEmissionRestorationAlliance@gmail.com</a>
             </li>
           </ul>
         </div>
