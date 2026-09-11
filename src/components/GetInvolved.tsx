@@ -50,7 +50,7 @@ const GetInvolved: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.15 }}
-              className="bg-forest/15 backdrop-blur-sm border border-muted-green/25 p-8 rounded-3xl flex flex-col justify-between group hover:border-sand/40 transition-all duration-300 hover:shadow-2xl hover:-translate-y-1"
+              className="bg-forest border border-muted-green p-8 rounded-3xl flex flex-col justify-between group hover:border-sand/40 transition-all duration-300 hover:shadow-2xl hover:-translate-y-1"
             >
               <div>
                 <div className="w-10 h-10 bg-forest rounded-xl border border-muted-green/30 flex items-center justify-center text-sand mb-6">
@@ -69,7 +69,7 @@ const GetInvolved: React.FC = () => {
                 <Link
                   id={`get-involved-cta-link-${i}`}
                   to={opt.route}
-                  className="w-full text-center py-3 rounded-xl border border-muted-green/30 text-soft-beige hover:border-sand/40 bg-forest/20 hover:bg-forest/60 text-xs font-bold tracking-wider uppercase flex items-center justify-center gap-2 transition-all cursor-pointer"
+                  className="w-full text-center py-3 rounded-xl border border-muted-green text-soft-beige hover:border-sand/40 bg-charcoal-dark hover:bg-muted-green text-xs font-bold tracking-wider uppercase flex items-center justify-center gap-2 transition-all cursor-pointer"
                 >
                   {opt.btnLabel} <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </Link>

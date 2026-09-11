@@ -5,7 +5,7 @@ import { ArrowRight, Leaf, HelpCircle } from 'lucide-react';
 
 const Hero: React.FC = () => {
   return (
-    <section id="hero-section" className="relative min-h-[92vh] flex items-center justify-center pt-24 overflow-hidden bg-obsidian">
+    <section id="hero-section" className="on-media relative min-h-[92vh] flex items-center justify-center pt-24 overflow-hidden bg-obsidian">
       {/* Background Graphic Overlay */}
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0 bg-gradient-to-b from-obsidian/40 via-deep-green/60 to-deep-green z-10" />

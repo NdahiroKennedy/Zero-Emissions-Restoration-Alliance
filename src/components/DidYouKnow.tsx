@@ -25,10 +25,10 @@ const DidYouKnow: React.FC = () => {
   ];
 
   return (
-    <section id="did-you-know-section" className="py-24 bg-deep-green border-y border-white/5">
+    <section id="did-you-know-section" className="py-24 bg-deep-green border-y border-muted-green/30">
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex flex-col items-center text-center max-w-2xl mx-auto mb-20">
-          <h2 className="font-serif text-3xl md:text-4xl font-semibold tracking-tight text-white">
+          <h2 className="font-serif text-3xl md:text-4xl font-semibold tracking-tight text-soft-beige">
             Rwanda leads the world in <span className="text-sand">ecological action</span>.
           </h2>
           <p className="text-sm text-soft-beige/60 leading-relaxed mt-4 font-light">
@@ -52,7 +52,7 @@ const DidYouKnow: React.FC = () => {
                   {fact.badge}
                 </span>
                 
-                <h3 className="text-lg font-semibold text-white tracking-tight mb-3 flex items-center gap-2.5">
+                <h3 className="text-lg font-semibold text-soft-beige tracking-tight mb-3 flex items-center gap-2.5">
                   <fact.icon className="w-5 h-5 text-sand group-hover:scale-110 transition-transform" strokeWidth={1.25} />
                   {fact.title}
                 </h3>
@@ -62,7 +62,7 @@ const DidYouKnow: React.FC = () => {
                 </p>
               </div>
 
-              <div className="border-t border-muted-green mt-8 pt-4 flex justify-between items-center text-[10px] uppercase font-mono tracking-widest text-[#86868B]">
+              <div className="border-t border-muted-green mt-8 pt-4 flex justify-between items-center text-[10px] uppercase font-mono tracking-widest text-sage">
                 <span>Direct Impact Mode</span>
                 <span className="text-sand group-hover:translate-x-1 transition-transform">→</span>
               </div>

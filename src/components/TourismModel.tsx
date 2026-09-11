@@ -30,7 +30,7 @@ const TourismModel: React.FC = () => {
     <section id="tourism-model-section" className="py-24 bg-deep-green text-soft-beige">
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex flex-col items-center text-center max-w-2xl mx-auto mb-16">
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white">
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-soft-beige">
             How ZERA <span className="text-sand">travels</span>.
           </h2>
           <p className="text-sm text-soft-beige/70 mt-4 leading-relaxed">
@@ -60,7 +60,7 @@ const TourismModel: React.FC = () => {
                 </div>
 
                 <div className="text-[10px] font-mono tracking-widest uppercase text-sage mb-2">Phase 0{index + 1}</div>
-                <h3 className="font-sans text-base font-semibold text-white tracking-tight mb-2">{step.title}</h3>
+                <h3 className="font-sans text-base font-semibold text-soft-beige tracking-tight mb-2">{step.title}</h3>
                 <p className="text-xs text-soft-beige/70 leading-relaxed font-light">{step.description}</p>
               </motion.div>
             ))}

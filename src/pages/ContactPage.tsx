@@ -77,7 +77,7 @@ const ContactPage: React.FC = () => {
           
           {/* Left Column Information Card Details */}
           <div className="lg:col-span-5 flex flex-col gap-8">
-            <div className="bg-[#05160D] border border-muted-green rounded-none p-8 flex flex-col gap-8">
+            <div className="bg-charcoal-dark border border-muted-green rounded-none p-8 flex flex-col gap-8">
               <span className="text-[10px] uppercase tracking-widest text-sage font-bold border-b border-muted-green pb-1 block">ZERA Offices</span>
               
               <div className="flex flex-col gap-6">

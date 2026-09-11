@@ -47,7 +47,7 @@ const PurposeProblemSolution: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 items-center">
           {/* Left Column Text introduction */}
           <div className="lg:col-span-2">
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white leading-tight">
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-soft-beige leading-tight">
               Flipping the script on <span className="text-sand">global travel</span>.
             </h2>
             <p className="text-sm text-soft-beige/80 leading-relaxed mt-6 font-light">
@@ -61,8 +61,8 @@ const PurposeProblemSolution: React.FC = () => {
                 onClick={() => setActiveTab('problem')}
                 className={`flex-1 py-2 rounded-none text-[10px] font-semibold uppercase tracking-widest transition-all cursor-pointer ${
                   activeTab === 'problem'
-                    ? 'bg-muted-green text-white border border-sand/30 shadow-md'
-                    : 'text-sage hover:text-white hover:bg-white/[0.02]'
+                    ? 'bg-muted-green text-soft-beige border border-sand/30 shadow-md'
+                    : 'text-sage hover:text-soft-beige hover:bg-soft-beige/[0.04]'
                 }`}
               >
                 The problem
@@ -73,7 +73,7 @@ const PurposeProblemSolution: React.FC = () => {
                 className={`flex-1 py-2 rounded-none text-[10px] font-semibold uppercase tracking-widest transition-all cursor-pointer ${
                   activeTab === 'solution'
                     ? 'bg-sand/10 text-sand border border-sand/30 shadow-md'
-                    : 'text-sage hover:text-white hover:bg-white/[0.02]'
+                    : 'text-sage hover:text-soft-beige hover:bg-soft-beige/[0.04]'
                 }`}
               >
                 Our solution
@@ -95,19 +95,19 @@ const PurposeProblemSolution: React.FC = () => {
                     transition={{ duration: 0.4 }}
                     className="flex flex-col gap-8"
                   >
-                    <div className="flex items-center gap-3 border-b border-white/5 pb-4">
+                    <div className="flex items-center gap-3 border-b border-muted-green/40 pb-4">
                       <AlertCircle className="w-5 h-5 text-[#FF453A] shrink-0" strokeWidth={1.25} />
-                      <h3 className="text-base font-semibold tracking-tight text-white">Sustained Tourism Inequities</h3>
+                      <h3 className="text-base font-semibold tracking-tight text-soft-beige">Sustained Tourism Inequities</h3>
                     </div>
 
                     <div className="flex flex-col gap-6">
                       {challenges.map((challenge, i) => (
-                        <div id={`challenge-item-${i}`} key={i} className="flex gap-4 items-start bg-[#05160D] hover:bg-[#0C2819] p-4 rounded-none border border-muted-green transition-all duration-300">
+                        <div id={`challenge-item-${i}`} key={i} className="flex gap-4 items-start bg-charcoal-dark hover:bg-darker-muted-green p-4 rounded-none border border-muted-green transition-all duration-300">
                           <span className="text-xs font-semibold font-mono text-[#FF453A] bg-[#FF453A]/10 px-2.5 py-1 rounded-none shrink-0 border border-[#FF453A]/20">
                             0{i + 1}
                           </span>
                           <div>
-                            <h4 className="font-semibold text-white text-sm tracking-tight">{challenge.title}</h4>
+                            <h4 className="font-semibold text-soft-beige text-sm tracking-tight">{challenge.title}</h4>
                             <p className="text-xs text-soft-beige/70 mt-1 leading-relaxed font-light">{challenge.detail}</p>
                             <span className="inline-block text-[9px] uppercase tracking-wider font-mono text-[#FF453A] mt-2 font-semibold bg-[#FF453A]/5 border border-[#FF453A]/20 px-2 py-0.5 rounded-none">{challenge.metric}</span>
                           </div>
@@ -127,17 +127,17 @@ const PurposeProblemSolution: React.FC = () => {
                   >
                     <div className="flex items-center gap-3 border-b border-muted-green pb-4">
                       <CheckCircle className="w-5 h-5 text-sand shrink-0" strokeWidth={1.25} />
-                      <h3 className="text-base font-semibold tracking-tight text-white">ZERA Regenerative Model</h3>
+                      <h3 className="text-base font-semibold tracking-tight text-soft-beige">ZERA Regenerative Model</h3>
                     </div>
 
                     <div className="flex flex-col gap-6">
                       {solutions.map((sol, i) => (
-                        <div id={`solution-item-${i}`} key={i} className="flex gap-4 items-start bg-[#05160D] hover:bg-[#0C2819] p-4 rounded-none border border-muted-green transition-all duration-300">
+                        <div id={`solution-item-${i}`} key={i} className="flex gap-4 items-start bg-charcoal-dark hover:bg-darker-muted-green p-4 rounded-none border border-muted-green transition-all duration-300">
                           <span className="text-xs font-semibold font-mono text-sand bg-sand/10 px-2 py-1 rounded-none w-8 text-center shrink-0 border border-sand/20">
                             ✓{i + 1}
                           </span>
                           <div>
-                            <h4 className="font-semibold text-white text-sm tracking-tight">{sol.title}</h4>
+                            <h4 className="font-semibold text-soft-beige text-sm tracking-tight">{sol.title}</h4>
                             <p className="text-xs text-soft-beige/70 mt-1 leading-relaxed font-light">{sol.detail}</p>
                             <span className="inline-block text-[9px] uppercase tracking-wider font-mono text-sand mt-2 font-semibold bg-sand/5 border border-sand/20 px-2 py-0.5 rounded-none">{sol.metric}</span>
                           </div>

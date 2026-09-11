@@ -15,7 +15,7 @@ const WomenCommunity: React.FC = () => {
           
           {/* Left Column Description */}
           <div className="lg:col-span-7">
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white leading-tight">
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-soft-beige leading-tight">
               Empowering the heart of <br />
               <span className="text-sand">Rwandan communities</span>.
             </h2>
@@ -33,7 +33,7 @@ const WomenCommunity: React.FC = () => {
                   <Heart className="w-4 h-4 text-sand" strokeWidth={1.25} />
                 </div>
                 <div>
-                  <h4 className="font-semibold text-sm tracking-tight text-white">Sovereign Living Wage</h4>
+                  <h4 className="font-semibold text-sm tracking-tight text-soft-beige">Sovereign Living Wage</h4>
                   <p className="text-xs text-soft-beige/60 mt-1 font-light">Direct wages that are 2.5x higher than default rural outputs, supporting entire family clusters.</p>
                 </div>
               </div>
@@ -43,7 +43,7 @@ const WomenCommunity: React.FC = () => {
                   <Landmark className="w-4 h-4 text-sand" strokeWidth={1.25} />
                 </div>
                 <div>
-                  <h4 className="font-semibold text-sm tracking-tight text-white">Mituelle de Santé Cover</h4>
+                  <h4 className="font-semibold text-sm tracking-tight text-soft-beige">Mituelle de Santé Cover</h4>
                   <p className="text-xs text-soft-beige/60 mt-1 font-light">Ensuring every partner artisan and coffee grader has fully pre-paid annual health cover accounts.</p>
                 </div>
               </div>
@@ -88,7 +88,7 @@ const WomenCommunity: React.FC = () => {
                   <blockquote className="font-sans text-sm text-soft-beige/70 font-light leading-relaxed">
                     "Through ZERA’s fair ledger, I purchased our cooperative’s solar loom. We now dye organic sisal safely at night without charcoal smoke inside our cooperative house."
                   </blockquote>
-                  <cite className="block text-[10px] uppercase font-mono tracking-widest text-[#86868B] mt-5 not-italic">
+                  <cite className="block text-[10px] uppercase font-mono tracking-widest text-sage mt-5 not-italic">
                     — Rachel Mukamana, Master Weaver
                   </cite>
                 </div>

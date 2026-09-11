@@ -1,25 +1,60 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
-@theme {
-  --color-deep-green: #071C11; /* Warm dark forest green background */
-  --color-soft-beige: #FAF6F0; /* Luxurious warm cream / ivory */
-  --color-muted-green: #153C25; /* Intermediate earth-forest green */
-  --color-darker-muted-green: #0C2819; /* Dark leaf pine shadow */
-  
-  /* Additional Earthy Colors for organic high-fidelity NGO palette */
-  --color-sand: #D9A05B; /* Pure organic golden brass / sand wheat */
-  --color-terracotta: #B95B42; /* Soft warm terracotta */
-  --color-forest: #0C2114; /* Deep moss forest card container */
-  --color-sage: #96AD9F; /* Soft atmospheric sage grey-green */
-  --color-obsidian: #031109; /* Deepest foliage shadow-black */
-  --color-charcoal-dark: #05160D; /* Subcard slate forest shade */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-deep-green: var(--theme-deep-green);
+  --color-soft-beige: var(--theme-soft-beige);
+  --color-muted-green: var(--theme-muted-green);
+  --color-darker-muted-green: var(--theme-darker-muted-green);
+  --color-sand: #D9A05B;
+  --color-terracotta: #B95B42;
+  --color-forest: var(--theme-forest);
+  --color-sage: var(--theme-sage);
+  --color-obsidian: var(--theme-obsidian);
+  --color-charcoal-dark: var(--theme-charcoal-dark);
 
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Playfair Display", Georgia, serif;
 }
 
-/* Base custom styles to provide a rich, smooth theme scroll */
+:root {
+  color-scheme: light;
+  --theme-deep-green: #F6F1E8;
+  --theme-soft-beige: #071C11;
+  --theme-muted-green: #D3C6B0;
+  --theme-darker-muted-green: #E4D9C6;
+  --theme-forest: #FFFFFF;
+  --theme-sage: #3F5F4C;
+  --theme-obsidian: #EDE6D8;
+  --theme-charcoal-dark: #F3ECE0;
+}
+
+.dark {
+  color-scheme: dark;
+  --theme-deep-green: #071C11;
+  --theme-soft-beige: #FAF6F0;
+  --theme-muted-green: #153C25;
+  --theme-darker-muted-green: #0C2819;
+  --theme-forest: #0C2114;
+  --theme-sage: #96AD9F;
+  --theme-obsidian: #031109;
+  --theme-charcoal-dark: #05160D;
+}
+
+/* Keep photo overlays readable in both themes by locking the dark palette locally */
+.on-media {
+  --theme-deep-green: #071C11;
+  --theme-soft-beige: #FAF6F0;
+  --theme-muted-green: #153C25;
+  --theme-darker-muted-green: #0C2819;
+  --theme-forest: #0C2114;
+  --theme-sage: #96AD9F;
+  --theme-obsidian: #031109;
+  --theme-charcoal-dark: #05160D;
+}
+
 html {
   scroll-behavior: smooth;
   font-family: var(--font-sans);
@@ -27,24 +62,24 @@ html {
 
 body {
   font-family: var(--font-sans);
-  background-color: var(--color-deep-green);
-  color: var(--color-soft-beige);
+  background-color: var(--theme-deep-green);
+  color: var(--theme-soft-beige);
   overflow-x: hidden;
+  transition: background-color 300ms ease, color 300ms ease;
 }
 
-/* Custom scrollbar to match the modern premium theme */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--color-obsidian);
+  background: var(--theme-obsidian);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-forest);
+  background: var(--theme-forest);
   border-radius: 4px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid color-mix(in srgb, var(--theme-soft-beige) 8%, transparent);
 }
 
 ::-webkit-scrollbar-thumb:hover {

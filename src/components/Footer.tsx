@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Leaf, Mail, Phone, MapPin, Send, Check } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, Check } from 'lucide-react';
+import logo2 from '../../assets/images/logo_2.PNG';
 
 const Footer: React.FC = () => {
   const [email, setEmail] = useState('');
@@ -18,7 +19,7 @@ const Footer: React.FC = () => {
   return (
     <footer id="main-footer" className="bg-obsidian text-soft-beige mt-20 border-t border-muted-green">
       {/* Top Banner section */}
-      <div className="bg-[#05160D] border-b border-muted-green py-12">
+      <div className="bg-charcoal-dark border-b border-muted-green py-12">
         <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
           <div>
             <h3 className="text-xl md:text-2xl font-bold text-sand tracking-tight">Stay connected with our ecological journey</h3>
@@ -62,35 +63,13 @@ const Footer: React.FC = () => {
       <div className="max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 md:grid-cols-4 gap-12">
         {/* Brand Column */}
         <div className="flex flex-col gap-4">
-          <Link to="/" className="flex items-center gap-2.5 group">
-            <div className="relative w-8 h-8 flex items-center justify-center">
-              {/* Duplicate custom high-end vector logo */}
-              <svg 
-                className="w-full h-full text-sand group-hover:scale-105 transition-all duration-300" 
-                viewBox="0 0 24 24" 
-                fill="none" 
-                stroke="currentColor" 
-                strokeWidth="1.25" 
-                strokeLinecap="round" 
-                strokeLinejoin="round"
-              >
-                <circle cx="12" cy="12" r="10" stroke="currentColor" strokeOpacity="0.12" />
-                <path d="M12 22V2" strokeWidth="0.75" strokeDasharray="2 2" strokeOpacity="0.3" />
-                <path d="M22 12H2" strokeWidth="0.75" strokeDasharray="2 2" strokeOpacity="0.3" />
-                <path d="M12 2C12 2 18 8 18 12.5C18 17 12 22 12 22C12 22 6 17 6 12.5C6 8 12 2" fill="url(#footer-logo-grad)" strokeWidth="1.25" />
-                <path d="M12 5C12 5 15 9.5 15 12.5C15 15.5 12 19 12 19" strokeWidth="1" strokeOpacity="0.7" />
-                <defs>
-                  <radialGradient id="footer-logo-grad" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stopColor="#D9A05B" stopOpacity="0.25" />
-                    <stop offset="100%" stopColor="#D9A05B" stopOpacity="0" />
-                  </radialGradient>
-                </defs>
-              </svg>
-            </div>
-            <div className="flex flex-col">
-              <span className="text-xl font-bold tracking-tight text-white leading-none">ZERA</span>
-              <span className="text-[8px] uppercase tracking-widest text-sage font-medium mt-0.5">People & Planet</span>
-            </div>
+          <Link to="/" aria-label="ZERA home" className="flex items-center group w-fit">
+            <img
+              id="footer-logo"
+              src={logo2}
+              alt="ZERA"
+              className="h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-105 dark:brightness-0 dark:invert"
+            />
           </Link>
           <p className="text-sm text-soft-beige/75 leading-relaxed">
             Connecting travelers, old-growth forests, and local village cooperative clusters in Rwanda through zero-emission, life-changing journeys giving back directly.

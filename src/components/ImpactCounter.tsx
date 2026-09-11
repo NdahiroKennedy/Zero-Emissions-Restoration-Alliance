@@ -11,10 +11,10 @@ const ImpactCounter: React.FC = () => {
   ];
 
   return (
-    <section id="impact-section" className="py-24 bg-[#0A0F0D] border-t border-white/5">
+    <section id="impact-section" className="py-24 bg-obsidian border-t border-muted-green/30">
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <h2 className="font-sans text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white">
+          <h2 className="font-sans text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-soft-beige">
             The ZERA <span className="text-sand">difference</span> in numbers.
           </h2>
           <p className="text-sm text-soft-beige/70 mt-4 leading-relaxed font-light">
@@ -32,21 +32,21 @@ const ImpactCounter: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: i * 0.1 }}
-                className="bg-[#1A1F1C]/40 backdrop-blur-md border border-white/5 p-8 rounded-2xl flex flex-col justify-between hover:border-sand/20 transition-all duration-300 shadow-lg"
+                className="bg-forest/80 backdrop-blur-md border border-muted-green/40 p-8 rounded-2xl flex flex-col justify-between hover:border-sand/20 transition-all duration-300 shadow-lg"
               >
                 <div>
                   {/* Icon bubble - Corporate Apple style with thin-stroke icon */}
-                  <div className="w-10 h-10 rounded-full bg-white/[0.03] border border-white/10 flex items-center justify-center text-sage mb-6">
+                  <div className="w-10 h-10 rounded-full bg-soft-beige/[0.04] border border-muted-green flex items-center justify-center text-sage mb-6">
                     <stat.icon className="w-4 h-4 text-sage" strokeWidth={1.25} />
                   </div>
 
-                  <span className="text-2xl sm:text-3xl font-bold tracking-tight text-white font-mono block">
+                  <span className="text-2xl sm:text-3xl font-bold tracking-tight text-soft-beige font-mono block">
                     {stat.prefix}{stat.target.toLocaleString()}{stat.suffix}
                   </span>
                 </div>
 
                 <div>
-                  <h3 className="font-semibold text-white text-sm tracking-tight mt-4">
+                  <h3 className="font-semibold text-soft-beige text-sm tracking-tight mt-4">
                     {stat.label}
                   </h3>
                   <p className="text-xs text-soft-beige/60 font-light mt-1">

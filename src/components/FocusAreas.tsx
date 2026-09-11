@@ -13,13 +13,13 @@ const iconMap: { [key: string]: React.ComponentType<any> } = {
 
 const FocusAreas: React.FC = () => {
   return (
-    <section id="focus-areas-section" className="py-24 bg-deep-green border-y border-white/5">
+    <section id="focus-areas-section" className="py-24 bg-deep-green border-y border-muted-green/30">
       <div className="max-w-7xl mx-auto px-6">
         
         {/* Header Grid */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
           <div className="max-w-xl">
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white">
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-soft-beige">
               Where we focus <span className="text-sand">our energy</span>.
             </h2>
             <p className="text-sm text-soft-beige/60 mt-4 leading-relaxed font-light">
@@ -30,7 +30,7 @@ const FocusAreas: React.FC = () => {
             <Link
               id="view-all-focus-areas-btn"
               to="/focus-areas"
-              className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-sand hover:text-white border-b border-sand/40 hover:border-white pb-1 transition-all"
+              className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-sand hover:text-soft-beige border-b border-sand/40 hover:border-soft-beige pb-1 transition-all"
             >
               Learn about our complete work <ArrowRight className="w-3.5 h-3.5" />
             </Link>
@@ -62,7 +62,7 @@ const FocusAreas: React.FC = () => {
                     <IconComponent className="w-5 h-5 text-current" strokeWidth={1.5} />
                   </div>
 
-                  <h3 className="font-sans text-xl sm:text-2xl font-semibold tracking-tight text-white group-hover:text-sand transition-colors">
+                  <h3 className="font-sans text-xl sm:text-2xl font-semibold tracking-tight text-soft-beige group-hover:text-sand transition-colors">
                     {area.title}
                   </h3>
 
@@ -75,7 +75,7 @@ const FocusAreas: React.FC = () => {
                     {area.metrics.slice(0, 2).map((m, mi) => (
                       <div key={mi} id={`metric-mini-${area.id}-${mi}`}>
                         <div className="text-[10px] text-sage uppercase tracking-widest font-mono font-medium">{m.label}</div>
-                        <div className="text-base font-bold text-white font-mono mt-1">{m.value}</div>
+                        <div className="text-base font-bold text-soft-beige font-mono mt-1">{m.value}</div>
                       </div>
                     ))}
                   </div>
@@ -85,7 +85,7 @@ const FocusAreas: React.FC = () => {
                   <Link
                     id={`learn-more-link-${area.id}`}
                     to={`/focus-areas?tab=${area.id}`}
-                    className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-sand group-hover:text-white transition-colors"
+                    className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-sand group-hover:text-soft-beige transition-colors"
                   >
                     Explore active projects <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1.5 transition-transform" strokeWidth={1.5} />
                   </Link>

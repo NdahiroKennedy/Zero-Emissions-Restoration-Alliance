@@ -26,16 +26,16 @@ const Partnerships: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: index * 0.15 }}
-              className="bg-forest/15 backdrop-blur-sm border border-muted-green/20 p-8 rounded-3xl flex flex-col justify-between group hover:border-sand/40 transition-all duration-300 shadow-lg"
+              className="bg-forest border border-muted-green p-8 rounded-3xl flex flex-col justify-between group hover:border-sand/40 transition-all duration-300 shadow-lg"
             >
               <div className="flex flex-col sm:flex-row gap-6 items-center sm:items-start text-center sm:text-left">
                 {/* Logo Frame */}
-                <div className="w-20 h-20 bg-forest rounded-2xl border border-muted-green/30 p-2 overflow-hidden shrink-0">
+                <div className="w-24 h-24 bg-white rounded-2xl border border-muted-green/30 p-2 overflow-hidden shrink-0">
                   <img
                     id={`partner-logo-${partner.id}`}
                     src={partner.logo}
                     alt={partner.name}
-                    className="w-full h-full object-cover rounded-xl grayscale group-hover:grayscale-0 transition-all duration-500"
+                    className="w-full h-full object-contain rounded-xl"
                   />
                 </div>
 

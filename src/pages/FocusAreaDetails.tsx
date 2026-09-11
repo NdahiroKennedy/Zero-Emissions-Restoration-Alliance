@@ -57,7 +57,7 @@ const FocusAreaDetails: React.FC = () => {
         </div>
 
         {/* Tab Selection Header */}
-        <div id="tab-headers-grid" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 bg-[#05160D] p-2 border border-muted-green rounded-none mb-16">
+        <div id="tab-headers-grid" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 bg-charcoal-dark p-2 border border-muted-green rounded-none mb-16">
           {FOCUS_AREAS.map((area) => {
             const TabIcon = iconMap[area.icon] || TreePine;
             const isActive = area.id === activeTab;
@@ -112,7 +112,7 @@ const FocusAreaDetails: React.FC = () => {
                     <div 
                       id={`project-item-${activeData.id}-${i}`}
                       key={i} 
-                      className="flex gap-2.5 items-center bg-[#05160D] border border-muted-green p-3.5 rounded-none text-xs hover:border-sand transition-colors"
+                      className="flex gap-2.5 items-center bg-charcoal-dark border border-muted-green p-3.5 rounded-none text-xs hover:border-sand transition-colors"
                     >
                       <CheckCircle className="w-4 h-4 text-sage shrink-0" />
                       <span className="font-medium text-soft-beige/90">{proj}</span>
@@ -122,7 +122,7 @@ const FocusAreaDetails: React.FC = () => {
               </div>
 
               {/* Dynamic Quote and Story Segment */}
-              <div id="story-block" className="bg-[#05160D] border border-l-4 border-l-terracotta border-muted-green rounded-none p-6 sm:p-8 relative">
+              <div id="story-block" className="bg-charcoal-dark border border-l-4 border-l-terracotta border-muted-green rounded-none p-6 sm:p-8 relative">
                 <Quote className="absolute right-6 top-6 w-16 h-16 text-muted-green/10" />
                 <span className="text-[10px] uppercase tracking-widest font-bold font-mono text-terracotta leading-none block mb-3">Field Story</span>
                 
@@ -152,7 +152,7 @@ const FocusAreaDetails: React.FC = () => {
                 <div className="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent" />
                 <div className="absolute bottom-6 left-6 flex items-center gap-2">
                   <span className="w-2.5 h-2.5 bg-sage rounded-full animate-ping" />
-                  <span className="text-[10px] uppercase font-bold tracking-widest text-[#EEE]">Active in Rwanda</span>
+                  <span className="text-[10px] uppercase font-bold tracking-widest text-white">Active in Rwanda</span>
                 </div>
               </div>
 

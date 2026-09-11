@@ -1,4 +1,5 @@
 import { FocusArea, TeamMember, Partner } from './types';
+import mpozaHopesLogo from '../assets/images/mpoza_hopes.png';
 
 // Simple helper to provide beautiful environmental stock photos as fallback when local images are missing
 export const getSafeImage = (localPath: string, altTopic: string): string => {
@@ -194,7 +195,7 @@ export const PARTNERS: Partner[] = [
   {
     id: 'impoza-hopes',
     name: 'Impoza Hopes Weavers',
-    logo: getSafeImage('/assets/images/partners/impoza-hopes.png', 'partner1'),
+    logo: mpozaHopesLogo,
     description: 'An independent cooperative of 85+ female artisans weaving premium sisal and sweetgrass bowls and baskets.'
   },
   {

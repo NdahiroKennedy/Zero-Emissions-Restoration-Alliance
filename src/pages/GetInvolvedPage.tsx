@@ -269,7 +269,7 @@ const GetInvolvedPage: React.FC = () => {
                       id="sponsorship-confirmation-panel"
                       initial={{ opacity: 0, scale: 0.95 }}
                       animate={{ opacity: 1, scale: 1 }}
-                      className="bg-[#05160D] border border-sage p-8 rounded-none text-center flex flex-col items-center gap-6 animate-fade-in"
+                      className="bg-charcoal-dark border border-sage p-8 rounded-none text-center flex flex-col items-center gap-6 animate-fade-in"
                     >
                       <div className="w-16 h-16 rounded-none bg-sage/30 border border-sage flex items-center justify-center text-sand">
                         <Check className="w-8 h-8" />
@@ -515,7 +515,7 @@ const GetInvolvedPage: React.FC = () => {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div id="vol-option-1" className="bg-forest p-6 rounded-none border border-muted-green flex flex-col justify-between">
                       <div>
-                        <span className="text-[9px] uppercase font-bold tracking-widest text-[#EEE] bg-charcoal-dark border border-muted-green px-2.5 py-0.5 rounded-none">Youth Clubs</span>
+                        <span className="text-[9px] uppercase font-bold tracking-widest text-soft-beige bg-charcoal-dark border border-muted-green px-2.5 py-0.5 rounded-none">Youth Clubs</span>
                         <h4 className="font-sans text-sm font-bold text-soft-beige mt-4">Tutor Junior Eco-Guides</h4>
                         <p className="text-xs text-soft-beige/65 leading-relaxed mt-2">Teach local secondary students basic bird identification, native botany, or localized English guidelines.</p>
                       </div>
@@ -524,7 +524,7 @@ const GetInvolvedPage: React.FC = () => {
 
                     <div id="vol-option-2" className="bg-forest p-6 rounded-none border border-muted-green flex flex-col justify-between">
                       <div>
-                        <span className="text-[9px] uppercase font-bold tracking-widest text-[#EEE] bg-charcoal-dark border border-muted-green px-2.5 py-0.5 rounded-none">Tech & Ledgers</span>
+                        <span className="text-[9px] uppercase font-bold tracking-widest text-soft-beige bg-charcoal-dark border border-muted-green px-2.5 py-0.5 rounded-none">Tech & Ledgers</span>
                         <h4 className="font-sans text-sm font-bold text-soft-beige mt-4">Support Cooperative Portals</h4>
                         <p className="text-xs text-soft-beige/65 leading-relaxed mt-2">Assist female weavers and organic farmers with computer setups, mobile wallet sync, and simple calculations.</p>
                       </div>

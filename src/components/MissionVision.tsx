@@ -4,7 +4,7 @@ import { Compass, Eye, ShieldCheck, Heart } from 'lucide-react';
 
 const MissionVision: React.FC = () => {
   return (
-    <section id="mission-vision-section" className="py-24 bg-deep-green border-t border-white/5">
+    <section id="mission-vision-section" className="py-24 bg-deep-green border-t border-muted-green/30">
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 sm:gap-16">
           
@@ -21,7 +21,7 @@ const MissionVision: React.FC = () => {
               <div className="w-12 h-12 bg-charcoal-dark rounded-none border border-muted-green flex items-center justify-center text-sand mb-8">
                 <Compass className="w-5 h-5 text-sand" strokeWidth={1.25} />
               </div>
-              <h3 className="font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-white animate-fade-in">
+              <h3 className="font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-soft-beige animate-fade-in">
                 Our Mission
               </h3>
               <p className="text-sm sm:text-base text-soft-beige/70 leading-relaxed font-light mt-4">
@@ -30,7 +30,7 @@ const MissionVision: React.FC = () => {
             </div>
             
             <div className="border-t border-muted-green mt-10 pt-6">
-              <span className="text-[10px] uppercase font-mono tracking-widest text-[#86868B] block mb-3">Core Pillars</span>
+              <span className="text-[10px] uppercase font-mono tracking-widest text-sage block mb-3">Core Pillars</span>
               <div className="flex flex-wrap gap-2">
                 <span className="text-[10px] px-3 py-1 bg-charcoal-dark border border-muted-green rounded-none text-soft-beige font-light">Reforestation</span>
                 <span className="text-[10px] px-3 py-1 bg-charcoal-dark border border-muted-green rounded-none text-soft-beige font-light">Cooperative Equity</span>
@@ -52,7 +52,7 @@ const MissionVision: React.FC = () => {
               <div className="w-12 h-12 bg-charcoal-dark rounded-none border border-muted-green flex items-center justify-center text-sand mb-8">
                 <Eye className="w-5 h-5 text-sand" strokeWidth={1.25} />
               </div>
-              <h3 className="font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-white animate-fade-in">
+              <h3 className="font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-soft-beige animate-fade-in">
                 Our Vision
               </h3>
               <p className="text-sm sm:text-base text-soft-beige/70 leading-relaxed font-light mt-4">
@@ -61,7 +61,7 @@ const MissionVision: React.FC = () => {
             </div>
 
             <div className="border-t border-muted-green mt-10 pt-6">
-              <span className="text-[10px] uppercase font-mono tracking-widest text-[#86868B] block mb-3">Target Milestones</span>
+              <span className="text-[10px] uppercase font-mono tracking-widest text-sage block mb-3">Target Milestones</span>
               <div className="flex flex-wrap gap-2">
                 <span className="text-[10px] px-3 py-1 bg-charcoal-dark border border-muted-green rounded-none text-soft-beige font-light">1 Million Trees</span>
                 <span className="text-[10px] px-3 py-1 bg-charcoal-dark border border-muted-green rounded-none text-soft-beige font-light">1,500 Local Hand Families</span>

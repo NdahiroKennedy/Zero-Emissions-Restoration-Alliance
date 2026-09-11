@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
-import { Menu, X, Sun, Moon, Leaf } from 'lucide-react';
+import { Menu, X, Sun, Moon, LogIn, LogOut } from 'lucide-react';
+import logo2 from '../../assets/images/logo_2.PNG';
+import { useAuth } from '../context/AuthContext';
 
 interface HeaderProps {
   toggleTheme: () => void;
@@ -11,6 +13,7 @@ const Header: React.FC<HeaderProps> = ({ toggleTheme, isDarkMode }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
+  const { user, logOut } = useAuth();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -36,10 +39,14 @@ const Header: React.FC<HeaderProps> = ({ toggleTheme, isDarkMode }) => {
     { path: '/contact', label: 'Contact Us' }
   ];
 
+  const isOverHero = location.pathname === '/' && !isScrolled;
+
   return (
     <header
       id="main-header"
       className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
+        isOverHero ? 'on-media' : ''
+      } ${
         isScrolled
           ? 'bg-deep-green border-b border-muted-green py-3 shadow-xl'
           : 'bg-transparent py-5'
@@ -50,39 +57,17 @@ const Header: React.FC<HeaderProps> = ({ toggleTheme, isDarkMode }) => {
         <Link 
           id="logo-link"
           to="/" 
-          className="flex items-center gap-2.5 text-soft-beige hover:text-sand transition-colors group"
+          aria-label="ZERA home"
+          className="flex items-center group"
         >
-          <div className="relative w-9 h-9 flex items-center justify-center">
-            {/* Custom high-end Cupertino style vector logo */}
-            <svg 
-              className="w-full h-full text-sand group-hover:scale-105 transition-all duration-300" 
-              viewBox="0 0 24 24" 
-              fill="none" 
-              stroke="currentColor" 
-              strokeWidth="1.25" 
-              strokeLinecap="round" 
-              strokeLinejoin="round"
-            >
-              <circle cx="12" cy="12" r="10" stroke="currentColor" strokeOpacity="0.12" />
-              <path d="M12 22V2" strokeWidth="0.75" strokeDasharray="2 2" strokeOpacity="0.3" />
-              <path d="M22 12H2" strokeWidth="0.75" strokeDasharray="2 2" strokeOpacity="0.3" />
-              {/* Symmetrical environment leaf design */}
-              <path d="M12 2C12 2 18 8 18 12.5C18 17 12 22 12 22C12 22 6 17 6 12.5C6 8 12 2" fill="url(#logo-radial-grad)" strokeWidth="1.25" />
-              <path d="M12 5C12 5 15 9.5 15 12.5C15 15.5 12 19 12 19" strokeWidth="1" strokeOpacity="0.7" />
-              <path d="M12 22C12 22 15 17 15 12.5" strokeWidth="1" strokeOpacity="0.5" />
-              <path d="M12 22C12 22 9 17 9 12.5" strokeWidth="1" strokeOpacity="0.5" />
-              <defs>
-                <radialGradient id="logo-radial-grad" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stopColor="#D9A05B" stopOpacity="0.25" />
-                  <stop offset="100%" stopColor="#D9A05B" stopOpacity="0" />
-                </radialGradient>
-              </defs>
-            </svg>
-          </div>
-          <div className="flex flex-col">
-            <span className="text-xl font-bold tracking-tight leading-none text-white">ZERA</span>
-            <span className="text-[8.5px] uppercase tracking-widest text-sage font-medium mt-0.5">People & Planet</span>
-          </div>
+          <img
+            id="nav-logo"
+            src={logo2}
+            alt="ZERA"
+            className={`h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-105 ${
+              isOverHero || isDarkMode ? 'brightness-0 invert' : ''
+            }`}
+          />
         </Link>
 
         {/* Desktop Navigation */}
@@ -122,6 +107,27 @@ const Header: React.FC<HeaderProps> = ({ toggleTheme, isDarkMode }) => {
           >
             Plant a Tree
           </Link>
+
+          {user ? (
+            <button
+              id="header-sign-out"
+              onClick={() => { void logOut(); }}
+              className="px-4 py-2 rounded-none border border-muted-green text-soft-beige hover:border-sand hover:text-sand transition-all duration-300 text-xs font-bold tracking-wider uppercase flex items-center gap-2"
+              aria-label="Sign out"
+            >
+              <LogOut className="w-3.5 h-3.5" />
+              {user.email?.split('@')[0] || 'Sign out'}
+            </button>
+          ) : (
+            <Link
+              id="header-sign-in"
+              to="/login"
+              className="px-4 py-2 rounded-none border border-muted-green text-soft-beige hover:border-sand hover:text-sand transition-all duration-300 text-xs font-bold tracking-wider uppercase flex items-center gap-2"
+            >
+              <LogIn className="w-3.5 h-3.5" />
+              Sign in
+            </Link>
+          )}
 
           {/* Theme Toggler */}
           <button
@@ -196,6 +202,23 @@ const Header: React.FC<HeaderProps> = ({ toggleTheme, isDarkMode }) => {
           </div>
 
           <div className="flex flex-col gap-4">
+            {user ? (
+              <button
+                id="mobile-sign-out"
+                onClick={() => { void logOut(); }}
+                className="w-full text-center py-3 border border-muted-green text-soft-beige hover:border-sand font-semibold tracking-tight rounded-none transition-colors text-sm"
+              >
+                Sign out
+              </button>
+            ) : (
+              <Link
+                id="mobile-sign-in"
+                to="/login"
+                className="w-full text-center py-3 border border-muted-green text-soft-beige hover:border-sand font-semibold tracking-tight rounded-none transition-colors text-sm"
+              >
+                Sign in
+              </Link>
+            )}
             <Link
               id="mobile-menu-cta"
               to="/get-involved"
