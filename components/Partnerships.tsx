@@ -3,7 +3,7 @@ import React from 'react';
 const Partnerships: React.FC = () => {
   // Placeholder logos
   const partners = [
-    { name: 'Mpoza Hopes Community', logoUrl: '/assets/images/partners/impoza-hopes.png' },
+    { name: 'Mpoza Hopes Community', logoUrl: '/assets/images/partners/mpoza_hopes.png' },
   ];
 
   return (
