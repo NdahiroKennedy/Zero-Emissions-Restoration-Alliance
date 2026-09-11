@@ -51,7 +51,7 @@ const HomePage: React.FC<HomePageProps> = () => {
       <Partnerships />
 
       {/* 10. Core Coordinators listing */}
-      <Team />
+      {/* <Team /> */}
 
       {/* 11. Quick previews for Carbon calculation & Bookings */}
       <GetInvolved />
