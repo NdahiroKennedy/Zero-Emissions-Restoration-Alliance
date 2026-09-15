@@ -63,7 +63,7 @@ const Footer: React.FC = () => {
       <div className="max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 md:grid-cols-4 gap-12">
         {/* Brand Column */}
         <div className="flex flex-col gap-4">
-          <Link to="/" aria-label="ZERA home" className="flex items-center group w-fit">
+          <Link to="/" aria-label="ZERA home" className="flex items-start group w-fit">
             <img
               id="footer-logo"
               src={logo2}

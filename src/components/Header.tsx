@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
-import { Menu, X, Sun, Moon, LogIn, LogOut } from 'lucide-react';
+import { Menu, X, Sun, Moon, LogIn, LogOut, ShieldCheck, User } from 'lucide-react';
 import logo2 from '../../assets/images/logo_2.PNG';
 import { useAuth } from '../context/AuthContext';
 
@@ -13,7 +13,8 @@ const Header: React.FC<HeaderProps> = ({ toggleTheme, isDarkMode }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
-  const { user, logOut } = useAuth();
+  const { user, logOut, isAdmin, unseenProjects } = useAuth();
+  const hasUnseenNotifications = unseenProjects.length > 0;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -109,15 +110,37 @@ const Header: React.FC<HeaderProps> = ({ toggleTheme, isDarkMode }) => {
           </Link>
 
           {user ? (
-            <button
-              id="header-sign-out"
-              onClick={() => { void logOut(); }}
-              className="px-4 py-2 rounded-none border border-muted-green text-soft-beige hover:border-sand hover:text-sand transition-all duration-300 text-xs font-bold tracking-wider uppercase flex items-center gap-2"
-              aria-label="Sign out"
-            >
-              <LogOut className="w-3.5 h-3.5" />
-              {user.email?.split('@')[0] || 'Sign out'}
-            </button>
+            <>
+              {isAdmin && (
+                <Link
+                  id="header-admin-link"
+                  to="/admin"
+                  className="px-4 py-2 rounded-none border border-sand/40 text-sand hover:bg-sand/10 transition-all duration-300 text-xs font-bold tracking-wider uppercase flex items-center gap-2"
+                >
+                  <ShieldCheck className="w-3.5 h-3.5" />
+                  Admin
+                </Link>
+              )}
+              <Link
+                id="header-profile-link"
+                to="/profile"
+                className="relative px-4 py-2 rounded-none border border-muted-green text-soft-beige hover:border-sand hover:text-sand transition-all duration-300 text-xs font-bold tracking-wider uppercase flex items-center gap-2"
+              >
+                <User className="w-3.5 h-3.5" />
+                {user.displayName?.split(' ')[0] || user.email?.split('@')[0] || 'Account'}
+                {hasUnseenNotifications && (
+                  <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-terracotta rounded-full border border-deep-green" />
+                )}
+              </Link>
+              <button
+                id="header-sign-out"
+                onClick={() => { void logOut(); }}
+                className="p-2.5 rounded-none border border-transparent hover:border-muted-green hover:bg-forest text-soft-beige hover:text-terracotta transition-colors cursor-pointer"
+                aria-label="Sign out"
+              >
+                <LogOut className="w-4 h-4" />
+              </button>
+            </>
           ) : (
             <Link
               id="header-sign-in"
@@ -202,14 +225,36 @@ const Header: React.FC<HeaderProps> = ({ toggleTheme, isDarkMode }) => {
           </div>
 
           <div className="flex flex-col gap-4">
-            {user ? (
-              <button
-                id="mobile-sign-out"
-                onClick={() => { void logOut(); }}
-                className="w-full text-center py-3 border border-muted-green text-soft-beige hover:border-sand font-semibold tracking-tight rounded-none transition-colors text-sm"
+            {isAdmin && (
+              <Link
+                id="mobile-admin-link"
+                to="/admin"
+                className="w-full text-center py-3 border border-sand/40 text-sand font-semibold tracking-tight rounded-none transition-colors text-sm flex items-center justify-center gap-2"
               >
-                Sign out
-              </button>
+                <ShieldCheck className="w-4 h-4" /> Admin Console
+              </Link>
+            )}
+            {user ? (
+              <>
+                <Link
+                  id="mobile-profile-link"
+                  to="/profile"
+                  className="w-full text-center py-3 border border-muted-green text-soft-beige hover:border-sand font-semibold tracking-tight rounded-none transition-colors text-sm flex items-center justify-center gap-2"
+                >
+                  <User className="w-4 h-4" />
+                  My Profile
+                  {hasUnseenNotifications && (
+                    <span className="w-2 h-2 bg-terracotta rounded-full" />
+                  )}
+                </Link>
+                <button
+                  id="mobile-sign-out"
+                  onClick={() => { void logOut(); }}
+                  className="w-full text-center py-3 border border-muted-green text-soft-beige hover:border-sand font-semibold tracking-tight rounded-none transition-colors text-sm"
+                >
+                  Sign out
+                </button>
+              </>
             ) : (
               <Link
                 id="mobile-sign-in"

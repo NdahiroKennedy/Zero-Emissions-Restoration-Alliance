@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { FirebaseError } from 'firebase/app';
 import { LogIn, UserPlus } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -32,6 +32,8 @@ const errorMessage = (error: unknown) => {
 const LoginPage: React.FC = () => {
   const { signIn, signUp, signInWithGoogle, configured, user } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const redirectTo = (location.state as { from?: string } | null)?.from || '/';
   const [mode, setMode] = useState<'signin' | 'signup'>('signin');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -40,9 +42,9 @@ const LoginPage: React.FC = () => {
 
   useEffect(() => {
     if (user) {
-      navigate('/', { replace: true });
+      navigate(redirectTo, { replace: true });
     }
-  }, [user, navigate]);
+  }, [user, navigate, redirectTo]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -54,7 +56,7 @@ const LoginPage: React.FC = () => {
       } else {
         await signUp(email, password);
       }
-      navigate('/');
+      navigate(redirectTo);
     } catch (err) {
       setError(errorMessage(err));
     } finally {
@@ -67,7 +69,7 @@ const LoginPage: React.FC = () => {
     setSubmitting(true);
     try {
       await signInWithGoogle();
-      navigate('/');
+      navigate(redirectTo);
     } catch (err) {
       setError(errorMessage(err));
     } finally {
