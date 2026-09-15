@@ -1,12 +1,18 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { TreePine, Calendar, Landmark, Check, HelpCircle, ArrowRight, ShieldCheck, RefreshCw } from 'lucide-react';
+import { createBooking, createVolunteerApplication, logScoreAttempt, subscribeToGuides, subscribeToSafaris } from '../lib/adminData';
+import { useAuth } from '../context/AuthContext';
+import type { Guide, Safari } from '../types';
 
 const GetInvolvedPage: React.FC = () => {
+  const { user } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
   const initialSection = searchParams.get('tab') || 'calculator';
   const [section, setSection] = useState(initialSection);
+  const [safaris, setSafaris] = useState<Safari[]>([]);
+  const [guides, setGuides] = useState<Guide[]>([]);
 
   // Form states for Carbon Calculator
   const [flightDuration, setFlightDuration] = useState<'short' | 'medium' | 'long'>('medium');
@@ -26,11 +32,27 @@ const GetInvolvedPage: React.FC = () => {
   const [bookingName, setBookingName] = useState('');
   const [bookingEmail, setBookingEmail] = useState('');
   const [bookingSuccess, setBookingSuccess] = useState(false);
+  const [bookingSubmitting, setBookingSubmitting] = useState(false);
+  const [bookingError, setBookingError] = useState('');
+  const [selectedGuideId, setSelectedGuideId] = useState('');
+  // Snapshotted at submit time so the confirmation keeps naming the guide
+  // that was actually requested.
+  const [confirmedGuideName, setConfirmedGuideName] = useState<string | null>(null);
 
   // Form states for Volunteer Signup
+  const [volunteerName, setVolunteerName] = useState('');
+  const [volunteerEmail, setVolunteerEmail] = useState('');
   const [volunteerSkill, setVolunteerSkill] = useState('');
   const [volunteerDesc, setVolunteerDesc] = useState('');
   const [volunteerSuccess, setVolunteerSuccess] = useState(false);
+  const [volunteerSubmitting, setVolunteerSubmitting] = useState(false);
+  const [volunteerError, setVolunteerError] = useState('');
+
+  // Tracks whether the visitor has actually touched the calculator, so we
+  // never log an anonymous score attempt just because the page mounted with
+  // its default inputs.
+  const hasInteractedRef = useRef(false);
+  const scoreLogTimeoutRef = useRef<number | null>(null);
 
   // Sync state with url parameter changes
   useEffect(() => {
@@ -39,6 +61,32 @@ const GetInvolvedPage: React.FC = () => {
       setSection(tabParam);
     }
   }, [searchParams]);
+
+  // Safaris and guide names are managed by admins (see /admin/safaris and
+  // /admin/guides) and read publicly. Guide contacts are never fetched here.
+  useEffect(() => {
+    const unsubs = [subscribeToSafaris(setSafaris), subscribeToGuides(setGuides)];
+    return () => unsubs.forEach((u) => u());
+  }, []);
+
+  // Picking a journey pre-selects whichever guide that safari is assigned to;
+  // the traveler can still override it with the dropdown below.
+  useEffect(() => {
+    const safari = safaris.find((s) => s.title === selectedTour);
+    setSelectedGuideId(safari?.guideId ?? '');
+  }, [selectedTour, safaris]);
+
+  // A signed-in visitor's booking/calculator activity is pre-filled and
+  // tagged with their uid so it shows up on their own profile later.
+  useEffect(() => {
+    if (user) {
+      setBookingName((prev) => prev || user.displayName || '');
+      setBookingEmail((prev) => prev || user.email || '');
+      setVolunteerName((prev) => prev || user.displayName || '');
+      setVolunteerEmail((prev) => prev || user.email || '');
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user]);
 
   const handleSectionChange = (id: string) => {
     setSection(id);
@@ -73,6 +121,23 @@ const GetInvolvedPage: React.FC = () => {
     setTreesNeeded(treesResult);
   }, [flightDuration, travelClass, passengerCount]);
 
+  // Log one anonymous score attempt (scale, class, passengers, CO2, trees -
+  // never a name or email) shortly after the visitor settles on an input
+  // combination. Debounced so adjusting duration/class/passengers in quick
+  // succession only records the final value, not every intermediate click.
+  useEffect(() => {
+    if (!hasInteractedRef.current) return;
+
+    if (scoreLogTimeoutRef.current) window.clearTimeout(scoreLogTimeoutRef.current);
+    scoreLogTimeoutRef.current = window.setTimeout(() => {
+      void logScoreAttempt({ flightDuration, travelClass, passengerCount, calculatedCo2, treesNeeded, userId: user?.uid ?? null });
+    }, 1000);
+
+    return () => {
+      if (scoreLogTimeoutRef.current) window.clearTimeout(scoreLogTimeoutRef.current);
+    };
+  }, [flightDuration, travelClass, passengerCount, calculatedCo2, treesNeeded, user]);
+
   const triggerCalculate = (e: React.FormEvent) => {
     e.preventDefault();
     setIsCalculated(true);
@@ -89,28 +154,54 @@ const GetInvolvedPage: React.FC = () => {
     }
   };
 
-  const submitTourBooking = (e: React.FormEvent) => {
+  const submitTourBooking = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (bookingName.trim() && bookingEmail.trim()) {
+    if (!(selectedTour.trim() && bookingDate.trim() && bookingName.trim() && bookingEmail.trim())) return;
+    setBookingError('');
+    setBookingSubmitting(true);
+    const guideName = guides.find((g) => g.id === selectedGuideId)?.name ?? null;
+    try {
+      await createBooking({
+        tourTitle: selectedTour,
+        bookingDate,
+        name: bookingName,
+        email: bookingEmail,
+        guideId: selectedGuideId || null,
+        guideName,
+        userId: user?.uid ?? null,
+      });
+      setConfirmedGuideName(guideName);
       setBookingSuccess(true);
+      setBookingName('');
+      setBookingEmail('');
       setTimeout(() => setBookingSuccess(false), 8000);
+    } catch (err) {
+      console.error('Failed to submit booking', err);
+      setBookingError('Something went wrong sending your request. Please try again.');
+    } finally {
+      setBookingSubmitting(false);
     }
   };
 
-  const submitVolunteer = (e: React.FormEvent) => {
+  const submitVolunteer = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (volunteerSkill.trim() && volunteerDesc.trim()) {
+    if (!(volunteerName.trim() && volunteerEmail.trim() && volunteerSkill.trim() && volunteerDesc.trim())) return;
+    setVolunteerError('');
+    setVolunteerSubmitting(true);
+    try {
+      await createVolunteerApplication({ name: volunteerName, email: volunteerEmail, skillField: volunteerSkill, bio: volunteerDesc });
       setVolunteerSuccess(true);
+      setVolunteerName('');
+      setVolunteerEmail('');
+      setVolunteerDesc('');
       setTimeout(() => setVolunteerSuccess(false), 8000);
+    } catch (err) {
+      console.error('Failed to submit volunteer application', err);
+      setVolunteerError('Something went wrong sending your application. Please try again.');
+    } finally {
+      setVolunteerSubmitting(false);
     }
   };
-
-  // Available zero-emission tours database
-  const toursList = [
-    { id: '1', title: 'Congo-Nile Ridge Cycling Tour', duration: '5 Days', price: '$480', spec: 'E-bike transport, local homestays' },
-    { id: '2', title: 'Volcanoes High-Altitude Bird Walk', duration: '2 Days', price: '$220', spec: 'Trained guides, native tracking' },
-    { id: '3', title: 'Karongi Shade-Coffee Homestead Stay', duration: '3 Days', price: '$180', spec: 'Culinary cooking, planting saplings' }
-  ];
 
   return (
     <div id="get-involved-page" className="min-h-screen pt-28 bg-deep-green text-soft-beige">
@@ -193,7 +284,7 @@ const GetInvolvedPage: React.FC = () => {
                       <div className="grid grid-cols-3 gap-3 bg-charcoal-dark p-1.5 rounded-none border border-muted-green">
                         <button
                           type="button"
-                          onClick={() => { setFlightDuration('short'); setIsCalculated(true); }}
+                          onClick={() => { hasInteractedRef.current = true; setFlightDuration('short'); setIsCalculated(true); }}
                           className={`py-2 rounded-none text-xs font-bold tracking-wide cursor-pointer uppercase ${
                             flightDuration === 'short' ? 'bg-forest border border-muted-green text-sand' : 'text-soft-beige/60'
                           }`}
@@ -202,7 +293,7 @@ const GetInvolvedPage: React.FC = () => {
                         </button>
                         <button
                           type="button"
-                          onClick={() => { setFlightDuration('medium'); setIsCalculated(true); }}
+                          onClick={() => { hasInteractedRef.current = true; setFlightDuration('medium'); setIsCalculated(true); }}
                           className={`py-2 rounded-none text-xs font-bold tracking-wide cursor-pointer uppercase ${
                             flightDuration === 'medium' ? 'bg-forest border border-muted-green text-sand' : 'text-soft-beige/60'
                           }`}
@@ -211,7 +302,7 @@ const GetInvolvedPage: React.FC = () => {
                         </button>
                         <button
                           type="button"
-                          onClick={() => { setFlightDuration('long'); setIsCalculated(true); }}
+                          onClick={() => { hasInteractedRef.current = true; setFlightDuration('long'); setIsCalculated(true); }}
                           className={`py-2 rounded-none text-xs font-bold tracking-wide cursor-pointer uppercase ${
                             flightDuration === 'long' ? 'bg-forest border border-muted-green text-sand' : 'text-soft-beige/60'
                           }`}
@@ -227,7 +318,7 @@ const GetInvolvedPage: React.FC = () => {
                       <div className="grid grid-cols-2 gap-3 bg-charcoal-dark p-1.5 rounded-none border border-muted-green">
                         <button
                           type="button"
-                          onClick={() => { setTravelClass('economy'); setIsCalculated(true); }}
+                          onClick={() => { hasInteractedRef.current = true; setTravelClass('economy'); setIsCalculated(true); }}
                           className={`py-2 rounded-none text-xs font-bold tracking-wide cursor-pointer uppercase ${
                             travelClass === 'economy' ? 'bg-forest border border-muted-green text-sand' : 'text-soft-beige/60'
                           }`}
@@ -236,7 +327,7 @@ const GetInvolvedPage: React.FC = () => {
                         </button>
                         <button
                           type="button"
-                          onClick={() => { setTravelClass('business'); setIsCalculated(true); }}
+                          onClick={() => { hasInteractedRef.current = true; setTravelClass('business'); setIsCalculated(true); }}
                           className={`py-2 rounded-none text-xs font-bold tracking-wide cursor-pointer uppercase ${
                             travelClass === 'business' ? 'bg-forest border border-muted-green text-sand' : 'text-soft-beige/60'
                           }`}
@@ -255,7 +346,7 @@ const GetInvolvedPage: React.FC = () => {
                         min="1"
                         max="20"
                         value={passengerCount}
-                        onChange={(e) => { setPassengerCount(Math.max(1, parseInt(e.target.value) || 1)); setIsCalculated(true); }}
+                        onChange={(e) => { hasInteractedRef.current = true; setPassengerCount(Math.max(1, parseInt(e.target.value) || 1)); setIsCalculated(true); }}
                         className="px-4 py-3 bg-charcoal-dark border border-muted-green focus:border-sand focus:outline-none rounded-none text-soft-beige text-xs font-bold tracking-wide"
                       />
                     </div>
@@ -374,30 +465,36 @@ const GetInvolvedPage: React.FC = () => {
                     </p>
                   </div>
 
-                  <div className="flex flex-col gap-5">
-                    {toursList.map((t) => (
-                      <div
-                        id={`tour-item-frame-${t.id}`}
-                        key={t.id}
-                        onClick={() => setSelectedTour(t.title)}
-                        className={`p-6 border rounded-none flex justify-between items-center cursor-pointer transition-all ${
-                          selectedTour === t.title
-                            ? 'bg-charcoal-dark border-sand shadow-inner'
-                            : 'bg-forest/50 border-muted-green hover:border-sand'
-                        }`}
-                      >
-                        <div>
-                          <span className="text-[9px] uppercase tracking-widest font-bold text-sage">{t.duration} trip scale</span>
-                          <h4 className="font-sans text-base font-bold text-soft-beige tracking-wide mt-1.5">{t.title}</h4>
-                          <span className="inline-block text-[10px] text-soft-beige/60 mt-1 leading-none">{t.spec}</span>
+                  {safaris.length === 0 ? (
+                    <div className="text-xs text-soft-beige/50 font-light py-10 text-center border border-dashed border-muted-green">
+                      No safaris are published yet - check back soon.
+                    </div>
+                  ) : (
+                    <div className="flex flex-col gap-5">
+                      {safaris.map((t) => (
+                        <div
+                          id={`tour-item-frame-${t.id}`}
+                          key={t.id}
+                          onClick={() => setSelectedTour(t.title)}
+                          className={`p-6 border rounded-none flex justify-between items-center cursor-pointer transition-all ${
+                            selectedTour === t.title
+                              ? 'bg-charcoal-dark border-sand shadow-inner'
+                              : 'bg-forest/50 border-muted-green hover:border-sand'
+                          }`}
+                        >
+                          <div>
+                            <span className="text-[9px] uppercase tracking-widest font-bold text-sage">{t.duration} trip scale</span>
+                            <h4 className="font-sans text-base font-bold text-soft-beige tracking-wide mt-1.5">{t.title}</h4>
+                            <span className="inline-block text-[10px] text-soft-beige/60 mt-1 leading-none">{t.description}</span>
+                          </div>
+                          <div className="text-right">
+                            <span className="text-base font-bold text-sand font-mono block">${t.price}</span>
+                            <span className="text-[9px] uppercase tracking-wider text-sage font-bold font-mono">Host payout</span>
+                          </div>
                         </div>
-                        <div className="text-right">
-                          <span className="text-base font-bold text-sand font-mono block">{t.price}</span>
-                          <span className="text-[9px] uppercase tracking-wider text-sage font-bold font-mono">Host payout</span>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
 
                 {/* Reservation Booking Form Side */}
@@ -418,7 +515,9 @@ const GetInvolvedPage: React.FC = () => {
                           <span className="text-[10px] text-sage font-bold uppercase tracking-wider mt-1.5 block">Response time: 4 Hours</span>
                         </div>
                         <p className="text-xs text-soft-beige/80 leading-relaxed font-light">
-                          Our local hospitality coordinator (Joselyne Musengimana) will email your complete ecological route, solar homestay profiles, and e-bike safety briefings.
+                          {confirmedGuideName
+                            ? <>Your requested guide, <strong className="font-bold text-sand">{confirmedGuideName}</strong>, will email your complete ecological route, solar homestay profiles, and e-bike safety briefings.</>
+                            : <>Our local hospitality coordinator will assign your guide and email your complete ecological route, solar homestay profiles, and e-bike safety briefings.</>}
                         </p>
                       </motion.div>
                     ) : (
@@ -431,12 +530,12 @@ const GetInvolvedPage: React.FC = () => {
                             id="booking-tour-selector"
                             value={selectedTour}
                             onChange={(e) => setSelectedTour(e.target.value)}
-                            className="px-4 py-3 bg-charcoal-dark border border-muted-green focus:border-sand text-xs rounded-none text-soft-beige font-semibold focus:outline-none"
+                            className="px-4 py-3 bg-charcoal-dark border border-muted-green  focus:border-sand text-xs rounded-none font-semibold focus:outline-none"
                             required
                           >
-                            <option value="" disabled className="text-deep-green font-bold">-- Choose a Safari Program --</option>
-                            {toursList.map(t => (
-                              <option key={t.id} value={t.title} className="text-deep-green font-bold text-xs">{t.title}</option>
+                            <option value="" disabled className="text-soft-beige font-bold">-- Choose a Safari Program --</option>
+                            {safaris.map(t => (
+                              <option key={t.id} value={t.title} className="text-soft-beige font-bold text-xs">{t.title}</option>
                             ))}
                           </select>
                         </div>
@@ -447,6 +546,7 @@ const GetInvolvedPage: React.FC = () => {
                             id="booking-date-picker"
                             type="date"
                             value={bookingDate}
+                            min={new Date().toISOString().split("T")[0]}
                             onChange={(e) => setBookingDate(e.target.value)}
                             className="px-4 py-3 bg-charcoal-dark border border-muted-green focus:border-sand text-xs rounded-none text-soft-beige focus:outline-none"
                             required
@@ -454,7 +554,28 @@ const GetInvolvedPage: React.FC = () => {
                         </div>
 
                         <div className="flex flex-col gap-1.5">
-                          <label htmlFor="booking-name-field" className="text-[10px] font-bold uppercase tracking-wider text-sage">Lead Traveler Name</label>
+                          <label htmlFor="booking-guide-selector" className="text-[10px] font-bold uppercase tracking-wider text-sage">Lead Guide</label>
+                          <select
+                            id="booking-guide-selector"
+                            value={selectedGuideId}
+                            onChange={(e) => setSelectedGuideId(e.target.value)}
+                            disabled={guides.length === 0}
+                            className="px-4 py-3 bg-charcoal-dark border border-muted-green focus:border-sand text-xs rounded-none text-soft-beige font-semibold focus:outline-none disabled:opacity-50"
+                          >
+                            <option value="" className="text-soft-beige font-bold">
+                              {guides.length === 0 ? 'No guides available yet' : 'No preference - assign one for me'}
+                            </option>
+                            {guides.map((g) => (
+                              <option key={g.id} value={g.id} className="text-soft-beige font-bold text-xs">{g.name}</option>
+                            ))}
+                          </select>
+                          <span className="text-[10px] text-soft-beige/45 leading-relaxed">
+                            Pre-filled with this journey's usual guide - change it if you'd prefer someone else.
+                          </span>
+                        </div>
+
+                        <div className="flex flex-col gap-1.5">
+                          <label htmlFor="booking-name-field" className="text-[10px] font-bold uppercase tracking-wider text-sage">Your Name</label>
                           <input
                             id="booking-name-field"
                             type="text"
@@ -479,12 +600,17 @@ const GetInvolvedPage: React.FC = () => {
                           />
                         </div>
 
+                        {bookingError && (
+                          <p className="text-xs text-terracotta leading-relaxed">{bookingError}</p>
+                        )}
+
                         <button
                           id="booking-submit-btn"
                           type="submit"
-                          className="w-full py-3.5 bg-terracotta hover:bg-terracotta/90 text-soft-beige text-xs font-bold uppercase tracking-wider rounded-none transition-all cursor-pointer active:scale-95 shadow-md mt-4"
+                          disabled={bookingSubmitting}
+                          className="w-full py-3.5 bg-terracotta hover:bg-terracotta/90 text-soft-beige text-xs font-bold uppercase tracking-wider rounded-none transition-all cursor-pointer active:scale-95 shadow-md mt-4 disabled:opacity-50"
                         >
-                          Request Space Placement
+                          {bookingSubmitting ? 'Sending request...' : 'Request Space Placement'}
                         </button>
                       </form>
                     )}
@@ -559,6 +685,32 @@ const GetInvolvedPage: React.FC = () => {
                         <span className="text-[10px] uppercase tracking-widest text-sage font-bold border-b border-muted-green pb-1 block">Apply for Stewardship Cohorts</span>
 
                         <div className="flex flex-col gap-1.5">
+                          <label htmlFor="volunteer-name-field" className="text-[10px] font-bold uppercase tracking-wider text-sage">Full Name</label>
+                          <input
+                            id="volunteer-name-field"
+                            type="text"
+                            value={volunteerName}
+                            onChange={(e) => setVolunteerName(e.target.value)}
+                            placeholder="Rachel Keza"
+                            className="px-4 py-3 bg-charcoal-dark border border-muted-green focus:border-sand text-xs rounded-none text-soft-beige focus:outline-none"
+                            required
+                          />
+                        </div>
+
+                        <div className="flex flex-col gap-1.5">
+                          <label htmlFor="volunteer-email-field" className="text-[10px] font-bold uppercase tracking-wider text-sage">Contact Email</label>
+                          <input
+                            id="volunteer-email-field"
+                            type="email"
+                            value={volunteerEmail}
+                            onChange={(e) => setVolunteerEmail(e.target.value)}
+                            placeholder="rachel@gmail.com"
+                            className="px-4 py-3 bg-charcoal-dark border border-muted-green focus:border-sand text-xs rounded-none text-soft-beige focus:outline-none"
+                            required
+                          />
+                        </div>
+
+                        <div className="flex flex-col gap-1.5">
                           <label htmlFor="volunteer-skill-select" className="text-[10px] font-bold uppercase tracking-wider text-sage">Primary Focus Field</label>
                           <select
                             id="volunteer-skill-select"
@@ -567,10 +719,10 @@ const GetInvolvedPage: React.FC = () => {
                             className="px-4 py-3 bg-charcoal-dark border border-muted-green focus:border-sand text-xs rounded-none text-soft-beige font-semibold focus:outline-none"
                             required
                           >
-                            <option value="" disabled className="text-deep-green font-bold">-- Choose a Field --</option>
-                            <option value="Youth Eco-Clubs tutoring" className="text-deep-green font-bold text-xs">Youth Eco-Clubs Expressing</option>
-                            <option value="Cooperative mobile financial ledgers" className="text-deep-green font-bold text-xs">Cooperative Ledger Literacy</option>
-                            <option value="Plastic-free campaign coordination" className="text-deep-green font-bold text-xs">Plastic-Free Village Campaigns</option>
+                            <option value="" disabled className="text-soft-beige font-bold">-- Choose a Field --</option>
+                            <option value="Youth Eco-Clubs tutoring" className="text-soft-beige font-bold text-xs">Youth Eco-Clubs Expressing</option>
+                            <option value="Cooperative mobile financial ledgers" className="text-soft-beige font-bold text-xs">Cooperative Ledger Literacy</option>
+                            <option value="Plastic-free campaign coordination" className="text-soft-beige font-bold text-xs">Plastic-Free Village Campaigns</option>
                           </select>
                         </div>
 
@@ -587,12 +739,17 @@ const GetInvolvedPage: React.FC = () => {
                           />
                         </div>
 
+                        {volunteerError && (
+                          <p className="text-xs text-terracotta leading-relaxed">{volunteerError}</p>
+                        )}
+
                         <button
                           id="volunteer-submit-btn"
                           type="submit"
-                          className="w-full py-3.5 bg-terracotta hover:bg-terracotta/90 text-soft-beige text-xs font-bold uppercase tracking-wider rounded-none transition-all cursor-pointer active:scale-95 shadow-md mt-4"
+                          disabled={volunteerSubmitting}
+                          className="w-full py-3.5 bg-terracotta hover:bg-terracotta/90 text-soft-beige text-xs font-bold uppercase tracking-wider rounded-none transition-all cursor-pointer active:scale-95 shadow-md mt-4 disabled:opacity-50"
                         >
-                          Submit Cohort Application
+                          {volunteerSubmitting ? 'Submitting...' : 'Submit Cohort Application'}
                         </button>
                       </form>
                     )}

@@ -3,7 +3,8 @@ import { useSearchParams, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { FOCUS_AREAS } from '../data';
 import { FocusAreaId } from '../types';
-import { TreePine, Heart, Bike, GraduationCap, CheckCircle, ArrowLeft, ArrowRight, Quote } from 'lucide-react';
+import { TreePine, Heart, Bike, GraduationCap, CheckCircle, Sparkles, ArrowLeft, ArrowRight, Quote } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
 
 const iconMap: { [key: string]: React.ComponentType<any> } = {
   TreePine: TreePine,
@@ -34,6 +35,11 @@ const FocusAreaDetails: React.FC = () => {
 
   const activeData = FOCUS_AREAS.find((area) => area.id === activeTab) || FOCUS_AREAS[0];
   const IconComponent = iconMap[activeData.icon] || TreePine;
+
+  // Admin-added projects (see /admin/projects) layered on top of the static
+  // list above, so new ones show up here without a code change.
+  const { projects } = useAuth();
+  const dynamicProjects = projects.filter((p) => p.focusAreaId === activeData.id);
 
   return (
     <div id="focus-details-page" className="min-h-screen pt-28 bg-deep-green text-soft-beige">
@@ -109,13 +115,27 @@ const FocusAreaDetails: React.FC = () => {
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {activeData.projects.map((proj, i) => (
-                    <div 
+                    <div
                       id={`project-item-${activeData.id}-${i}`}
-                      key={i} 
+                      key={i}
                       className="flex gap-2.5 items-center bg-charcoal-dark border border-muted-green p-3.5 rounded-none text-xs hover:border-sand transition-colors"
                     >
                       <CheckCircle className="w-4 h-4 text-sage shrink-0" />
                       <span className="font-medium text-soft-beige/90">{proj}</span>
+                    </div>
+                  ))}
+                  {dynamicProjects.map((proj) => (
+                    <div
+                      id={`project-item-${activeData.id}-${proj.id}`}
+                      key={proj.id}
+                      title={proj.description}
+                      className="flex gap-2.5 items-start bg-charcoal-dark border border-sand/40 p-3.5 rounded-none text-xs hover:border-sand transition-colors"
+                    >
+                      <Sparkles className="w-4 h-4 text-sand shrink-0 mt-0.5" />
+                      <div>
+                        <span className="font-medium text-soft-beige/90 block">{proj.title}</span>
+                        <span className="text-soft-beige/55 text-[11px] font-light leading-relaxed block mt-0.5">{proj.description}</span>
+                      </div>
                     </div>
                   ))}
                 </div>

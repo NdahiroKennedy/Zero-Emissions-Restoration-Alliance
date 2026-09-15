@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { HashRouter as Router, Routes, Route } from 'react-router-dom';
+import { HashRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import HomePage from './pages/HomePage';
@@ -8,7 +8,27 @@ import GetInvolvedPage from './pages/GetInvolvedPage';
 import ContactPage from './pages/ContactPage';
 import PlaceholderPage from './pages/PlaceholderPage';
 import LoginPage from './pages/LoginPage';
+import ProfilePage from './pages/ProfilePage';
+import RequireAuth from './components/RequireAuth';
+import AdminGuard from './components/admin/AdminGuard';
+import AdminShell from './components/admin/AdminShell';
+import AdminDashboardPage from './pages/admin/AdminDashboardPage';
+import AdminBookingsPage from './pages/admin/AdminBookingsPage';
+import AdminVolunteersPage from './pages/admin/AdminVolunteersPage';
+import AdminScoresPage from './pages/admin/AdminScoresPage';
+import AdminProjectsPage from './pages/admin/AdminProjectsPage';
+import AdminSafarisPage from './pages/admin/AdminSafarisPage';
+import AdminGuidesPage from './pages/admin/AdminGuidesPage';
 import { AuthProvider } from './context/AuthContext';
+
+// The admin console has its own sidebar/topbar chrome, so the public
+// marketing footer (newsletter signup, program links, etc.) doesn't belong
+// underneath it. The header stays for consistent nav + sign-out.
+const SiteFooter: React.FC = () => {
+  const location = useLocation();
+  if (location.pathname.startsWith('/admin')) return null;
+  return <Footer />;
+};
 
 const App: React.FC = () => {
   const [isDarkMode, setIsDarkMode] = useState(
@@ -44,11 +64,30 @@ const App: React.FC = () => {
               <Route path="/get-involved" element={<GetInvolvedPage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/login" element={<LoginPage />} />
+              <Route path="/profile" element={<RequireAuth><ProfilePage /></RequireAuth>} />
+
+              <Route
+                path="/admin"
+                element={
+                  <AdminGuard>
+                    <AdminShell />
+                  </AdminGuard>
+                }
+              >
+                <Route index element={<AdminDashboardPage />} />
+                <Route path="bookings" element={<AdminBookingsPage />} />
+                <Route path="volunteers" element={<AdminVolunteersPage />} />
+                <Route path="scores" element={<AdminScoresPage />} />
+                <Route path="projects" element={<AdminProjectsPage />} />
+                <Route path="safaris" element={<AdminSafarisPage />} />
+                <Route path="guides" element={<AdminGuidesPage />} />
+              </Route>
+
               <Route path="*" element={<PlaceholderPage />} />
             </Routes>
           </main>
 
-          <Footer />
+          <SiteFooter />
         </div>
       </Router>
     </AuthProvider>

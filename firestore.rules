@@ -1,0 +1,113 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email != null;
+    }
+
+    // True only for the currently signed-in user, and only by checking
+    // whether their OWN admins/{email} document exists (see the `admins`
+    // rule below - nobody can read anyone else's, or list the collection).
+    function isAdmin() {
+      return isSignedIn() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.token.email));
+    }
+
+    // A doc belongs to the caller if its userId field is missing (older /
+    // anonymous entries) or matches their own uid.
+    function isOwnRecord() {
+      return request.auth != null &&
+        (!('userId' in resource.data) || resource.data.userId == request.auth.uid);
+    }
+
+    // A create is allowed to tag itself with the caller's own uid, or carry
+    // no userId at all (anonymous). It may never claim someone else's uid.
+    function createsOwnUserIdOrNone() {
+      return !('userId' in request.resource.data) ||
+        (request.auth != null && request.resource.data.userId == request.auth.uid);
+    }
+
+    // Admin allowlist. Documents are created/removed by hand in the Firebase
+    // console (Firestore -> admins -> Add document, doc ID = the admin's
+    // exact sign-in email). There is no client path that can write here, so
+    // an attacker who signs in can never grant themselves admin access.
+    match /admins/{email} {
+      allow get: if isSignedIn() && request.auth.token.email == email;
+      allow list, create, update, delete: if false;
+    }
+
+    // Per-user preferences (display-name lives in Firebase Auth, not here).
+    // Every field - notificationsEnabled, lastSeenProjectsAt - is private to
+    // that one user; nobody else, not even an admin, can read or write it.
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Tour booking requests submitted from the public "Get Involved" page.
+    // Anyone (signed in or not) can create one; only admins and the traveler
+    // who made it can read it back, and only admins can manage it.
+    match /bookings/{bookingId} {
+      allow create: if request.resource.data.keys().hasAll(['tourTitle', 'bookingDate', 'name', 'email', 'status', 'createdAt'])
+        && request.resource.data.status == 'pending'
+        && createsOwnUserIdOrNone();
+      allow read: if isAdmin() || isOwnRecord();
+      allow update, delete: if isAdmin();
+    }
+
+    // Volunteer applications, same shape of public-create / admin-manage access.
+    match /volunteers/{applicationId} {
+      allow create: if request.resource.data.keys().hasAll(['name', 'email', 'skillField', 'bio', 'status', 'createdAt'])
+        && request.resource.data.status == 'pending';
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Anonymous carbon-calculator attempts. The rule itself refuses the
+    // write if a name or email is ever included, on top of the client never
+    // sending one - defense in depth for the "no personal data" requirement.
+    // userId is the one opt-in exception, letting a signed-in visitor see
+    // their own attempts on their profile without exposing who anyone else is.
+    match /scoreAttempts/{attemptId} {
+      allow create: if request.resource.data.keys().hasAll(['flightDuration', 'travelClass', 'passengerCount', 'calculatedCo2', 'treesNeeded', 'createdAt'])
+        && !('email' in request.resource.data)
+        && !('name' in request.resource.data)
+        && createsOwnUserIdOrNone();
+      allow read: if isAdmin() || isOwnRecord();
+      allow update, delete: if isAdmin();
+    }
+
+    // Admin-managed safaris. Public read so the booking page can list them
+    // for anyone; only admins can add, edit, or remove one.
+    match /safaris/{safariId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    // A guide's public identity - the name only, so the booking page can
+    // offer a "lead guide" picker to any visitor. Admin-only to write.
+    match /guides/{guideId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Guide phone/email, under the same document id as the guide. Kept in a
+    // separate collection precisely so the public read above can never
+    // expose contact details - admin-only end to end.
+    match /guideContacts/{guideId} {
+      allow read, write: if isAdmin();
+    }
+
+    // Admin-added projects layered onto a Focus Area's static project list.
+    // Public read (they're marketing content), admin-only write. Creating
+    // one is what surfaces as a "new project" notification on profiles.
+    match /projects/{projectId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
