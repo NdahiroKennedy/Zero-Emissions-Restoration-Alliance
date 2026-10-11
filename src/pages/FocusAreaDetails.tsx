@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
-import { FOCUS_AREAS } from '../data';
+import { FOCUS_AREAS, isVideoSrc } from '../data';
 import { FocusAreaId } from '../types';
 import { TreePine, Heart, Bike, GraduationCap, CheckCircle, Sparkles, ArrowLeft, ArrowRight, Quote } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -63,7 +63,7 @@ const FocusAreaDetails: React.FC = () => {
         </div>
 
         {/* Tab Selection Header */}
-        <div id="tab-headers-grid" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 bg-charcoal-dark p-2 border border-muted-green rounded-none mb-16">
+        <div id="tab-headers-grid" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 bg-charcoal-dark p-2 border border-muted-green rounded-none mb-16">
           {FOCUS_AREAS.map((area) => {
             const TabIcon = iconMap[area.icon] || TreePine;
             const isActive = area.id === activeTab;
@@ -109,7 +109,7 @@ const FocusAreaDetails: React.FC = () => {
               </div>
 
               {/* Active Projects checklist */}
-              <div>
+              {/* <div>
                 <h3 className="text-sm font-bold tracking-widest uppercase text-sand border-b border-muted-green/25 pb-2 mb-4">
                   Active Projects
                 </h3>
@@ -139,7 +139,7 @@ const FocusAreaDetails: React.FC = () => {
                     </div>
                   ))}
                 </div>
-              </div>
+              </div> */}
 
               {/* Dynamic Quote and Story Segment */}
               <div id="story-block" className="bg-charcoal-dark border border-l-4 border-l-terracotta border-muted-green rounded-none p-6 sm:p-8 relative">
@@ -163,17 +163,30 @@ const FocusAreaDetails: React.FC = () => {
             <div className="lg:col-span-5 flex flex-col gap-8">
               {/* Image Frame */}
               <div className="rounded-none overflow-hidden shadow-2xl h-[320px] sm:h-[380px] border border-muted-green relative group">
-                <img
-                  id="program-frame-img"
-                  src={activeData.image}
-                  alt={activeData.title}
-                  className="w-full h-full object-cover grayscale brightness-90 hover:grayscale-0 transition-all duration-700 hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent" />
-                <div className="absolute bottom-6 left-6 flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 bg-sage rounded-full animate-ping" />
-                  <span className="text-[10px] uppercase font-bold tracking-widest text-white">Active in Rwanda</span>
-                </div>
+                {isVideoSrc(activeData.secondaryImage) ? (
+                  <video
+                    id="program-frame-video"
+                    src={activeData.secondaryImage}
+                    className="w-full h-full object-cover"
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                  />
+                ) : (
+                  <>
+                    <img
+                      id="program-frame-img"
+                      src={activeData.secondaryImage}
+                      alt={activeData.title}
+                      className="w-full h-full object-cover brightness-90 transition-all duration-700 hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent" />
+                    <div className="absolute bottom-6 left-6 flex items-center gap-2">
+                      <span className="w-2.5 h-2.5 bg-sage rounded-full animate-ping" />
+                    </div>
+                  </>
+                )}
               </div>
 
               {/* Numeric Ledger Stats */}

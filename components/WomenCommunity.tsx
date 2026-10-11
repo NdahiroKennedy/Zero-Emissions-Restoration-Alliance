@@ -1,5 +1,5 @@
 import React from 'react';
-
+import community from '../assets/images/community.jpeg';
 const WomenCommunity: React.FC = () => {
   return (
     <section id="women-community" className="bg-soft-beige text-deep-green py-20 px-6 md:px-12">

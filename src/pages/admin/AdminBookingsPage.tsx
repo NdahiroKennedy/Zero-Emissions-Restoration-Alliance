@@ -59,7 +59,14 @@ const AdminBookingsPage: React.FC = () => {
                 {bookings.map((b) => (
                   <tr id={`booking-row-${b.id}`} key={b.id}>
                     <td className="px-6 py-4 font-bold text-soft-beige whitespace-nowrap">{b.name}</td>
-                    <td className="px-6 py-4 text-soft-beige/80">{b.tourTitle}</td>
+                    <td className="px-6 py-4 text-soft-beige/80">
+                      {b.tourTitle}
+                      {b.packageId && (
+                        <span className="block text-[10px] uppercase tracking-widest text-sage mt-0.5">
+                          Tourism package{b.travelers ? ` · ${b.travelers} traveler${b.travelers === 1 ? '' : 's'}` : ''}
+                        </span>
+                      )}
+                    </td>
                     <td className="px-6 py-4 text-soft-beige/80 whitespace-nowrap">
                       {b.guideName ?? <span className="text-soft-beige/40 italic">No preference</span>}
                     </td>

@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { Heart, Landmark, ShieldCheck } from 'lucide-react';
+import community from '../assets/images/community.jpeg';
 
 const WomenCommunity: React.FC = () => {
   return (
@@ -77,8 +78,7 @@ const WomenCommunity: React.FC = () => {
               <div className="flex flex-col gap-6 pt-6">
                 <div className="rounded-none overflow-hidden shadow-2xl h-[240px] border border-muted-green">
                   <img
-                    id="artisan-showcase-img"
-                    src="https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?auto=format&fit=crop&w=800&q=80"
+                    src="../assets/images/community.jpeg"
                     alt="Rwandan Weaving Cooperative Artisan"
                     className="w-full h-full object-cover grayscale brightness-90 hover:grayscale-0 transition-all duration-500 hover:scale-105"
                   />

@@ -17,7 +17,7 @@ const FocusAreas: React.FC = () => {
       <div className="max-w-7xl mx-auto px-6">
         
         {/* Header Grid */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+        <div className="flex md:flex-row md:items-center justify-between mb-16 gap-6">
           <div className="max-w-xl">
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-soft-beige">
               Where we focus <span className="text-sand">our energy</span>.
@@ -38,7 +38,7 @@ const FocusAreas: React.FC = () => {
         </div>
 
         {/* 2x2 Bento grid layout */}
-        <div id="focus-grid" className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div id="focus-grid" className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {FOCUS_AREAS.map((area, index) => {
             const IconComponent = iconMap[area.icon] || TreePine;
             return (
@@ -53,7 +53,7 @@ const FocusAreas: React.FC = () => {
               >
                 {/* Background image subtle overlay */}
                 <div className="absolute inset-0 z-0 opacity-[0.02] group-hover:opacity-[0.05] transition-opacity duration-300">
-                  <img src={area.image} alt="" className="w-full h-full object-cover grayscale" />
+                  <img src={area.image} alt="" className="w-full h-full object-cover" />
                 </div>
 
                 <div className="relative z-10">

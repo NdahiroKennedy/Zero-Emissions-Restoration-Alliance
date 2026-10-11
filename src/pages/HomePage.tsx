@@ -26,14 +26,14 @@ const HomePage: React.FC<HomePageProps> = () => {
       {/* 1. Immersive Hero Landing */}
       <Hero />
 
-      {/* 2. Educational Stats & Insights */}
-      <DidYouKnow />
+      {/* 2. Mission & Vision Values Statement */}
+      <MissionVision />
 
-      {/* 3. Purpose: Problem Comparison */}
-      <PurposeProblemSolution />
-
-      {/* 4. Practical Blueprint Timeline */}
+      {/* 3. Practical Blueprint Timeline */}
       <TourismModel />
+
+      {/* 4. Purpose: Problem Comparison */}
+      <PurposeProblemSolution />
 
       {/* 5. Core 2x2 Focus Areas Pillars */}
       <FocusAreas />
@@ -44,17 +44,18 @@ const HomePage: React.FC<HomePageProps> = () => {
       {/* 7. Focus Area Segment 1: Women-led cooperatives */}
       <WomenCommunity />
 
-      {/* 8. Mission & Vision Values Statement */}
-      <MissionVision />
 
-      {/* 9. Local Registered Cooperatives listing */}
+      {/* 8. Local Registered Cooperatives listing */}
       <Partnerships />
 
-      {/* 10. Core Coordinators listing */}
+      {/* 9. Core Coordinators listing */}
       {/* <Team /> */}
 
-      {/* 11. Quick previews for Carbon calculation & Bookings */}
+      {/* 10. Quick previews for Carbon calculation & Bookings */}
       <GetInvolved />
+
+      {/* 11. Educational Stats & Insights */}
+      <DidYouKnow />
     </div>
   );
 };

@@ -1,6 +1,6 @@
 import React from 'react';
 import { NavLink, Outlet, Link } from 'react-router-dom';
-import { LayoutDashboard, CalendarCheck, HeartHandshake, Gauge, Sparkles, Compass, Users2, ExternalLink, LogOut } from 'lucide-react';
+import { LayoutDashboard, CalendarCheck, HeartHandshake, Gauge, Sparkles, Compass, Users2, Map as MapIcon, ExternalLink, LogOut } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 
 const navLinks = [
@@ -10,6 +10,7 @@ const navLinks = [
   { path: '/admin/scores', label: 'Score Insights', icon: Gauge, end: false },
   { path: '/admin/projects', label: 'Projects', icon: Sparkles, end: false },
   { path: '/admin/safaris', label: 'Safaris', icon: Compass, end: false },
+  { path: '/admin/tourism', label: 'Tourism Packages', icon: MapIcon, end: false },
   { path: '/admin/guides', label: 'Guides', icon: Users2, end: false },
 ];
 

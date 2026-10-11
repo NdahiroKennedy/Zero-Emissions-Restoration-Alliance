@@ -19,6 +19,8 @@ import AdminScoresPage from './pages/admin/AdminScoresPage';
 import AdminProjectsPage from './pages/admin/AdminProjectsPage';
 import AdminSafarisPage from './pages/admin/AdminSafarisPage';
 import AdminGuidesPage from './pages/admin/AdminGuidesPage';
+import AdminTourismPage from './pages/admin/AdminTourismPage';
+import TourismPage from './pages/TourismPage';
 import { AuthProvider } from './context/AuthContext';
 
 // The admin console has its own sidebar/topbar chrome, so the public
@@ -62,6 +64,7 @@ const App: React.FC = () => {
               <Route path="/" element={<HomePage />} />
               <Route path="/focus-areas" element={<FocusAreaDetails />} />
               <Route path="/get-involved" element={<GetInvolvedPage />} />
+              <Route path="/tourism" element={<TourismPage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/login" element={<LoginPage />} />
               <Route path="/profile" element={<RequireAuth><ProfilePage /></RequireAuth>} />
@@ -80,6 +83,7 @@ const App: React.FC = () => {
                 <Route path="scores" element={<AdminScoresPage />} />
                 <Route path="projects" element={<AdminProjectsPage />} />
                 <Route path="safaris" element={<AdminSafarisPage />} />
+                <Route path="tourism" element={<AdminTourismPage />} />
                 <Route path="guides" element={<AdminGuidesPage />} />
               </Route>
 
