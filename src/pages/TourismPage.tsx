@@ -104,11 +104,11 @@ const TourismPage: React.FC = () => {
         {/* Intro */}
         <div className="mb-12 max-w-2xl">
           <h1 className="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-soft-beige">
-            Travel that <span className="text-sand font-light">regenerates</span>
+            Welcome to <span className="text-sand font-light">Zero</span>
           </h1>
           <p className="text-sm text-soft-beige/70 mt-3 leading-relaxed font-light">
-            Zero-emission journeys led by resident guides, with nights in family homestays and every dollar spent inside the
-            village. Pick a package below and request your dates - our team confirms within a few hours.
+            Zero is an experience led tourism and outdoor recreation company that develops, reduces, and operates
+            handpicked experiences, seasonal events and nature-based destinations.
           </p>
         </div>
 

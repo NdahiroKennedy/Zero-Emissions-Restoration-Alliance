@@ -74,7 +74,7 @@ export const FOCUS_AREAS: FocusArea[] = [
         { label: 'Children Educated', value: '540+' }
       ],
       projects: [
-        'Impoza Hopes Weaver Center',
+        'Mpoza Hopes Community Center',
         'Yo Ki Ga Li Organic Weaving Studio',
         'High-Altitude Honey Harvester Coop',
         'Financial Literacy & Mobile Banking Training'
@@ -82,7 +82,7 @@ export const FOCUS_AREAS: FocusArea[] = [
       stories: [
         {
           author: 'Betty Mukashema',
-          role: 'Founder of Impoza Hopes Cooperative',
+          role: 'Founder of Mpoza Hopes Cooperative',
           quote: 'Before our alliance with ZERA, our beautiful weaving was a hobby that brought pennies. Today, we host global travelers in our weaving pavilion, we share our stories, and every weaver owns her own medical insurance card.'
         }
       ]
@@ -206,14 +206,14 @@ export const TEAM_MEMBERS: TeamMember[] = [
 export const PARTNERS: Partner[] = [
   {
     id: 'impoza-hopes',
-    name: 'Impoza Hopes Weavers',
+    name: 'Mpoza Hopes Communities',
     logo: mpoza_hopes,
     description: 'An independent cooperative of 85+ female artisans weaving premium sisal and sweetgrass bowls and baskets.'
   },
-  {
-    id: 'yo-ki-ga-li',
-    name: 'Yo Ki Ga Li Studios',
-    logo: getSafeImage('/assets/images/partners/yo-ki-ga-li.png', 'partner2'),
-    description: 'A social-benefit workshop employing young widows in the creating of hand-dyed organic clothing and home fabrics.'
-  }
+  // {
+  //   id: 'yo-ki-ga-li',
+  //   name: 'Yo Ki Ga Li Studios',
+  //   logo: getSafeImage('/assets/images/partners/yo-ki-ga-li.png', 'partner2'),
+  //   description: 'A social-benefit workshop employing young widows in the creating of hand-dyed organic clothing and home fabrics.'
+  // }
 ];

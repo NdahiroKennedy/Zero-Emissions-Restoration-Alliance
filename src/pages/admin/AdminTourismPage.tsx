@@ -87,7 +87,7 @@ const PackageFields: React.FC<{ form: FormState; setForm: (f: FormState) => void
     </div>
     <div className="flex flex-col gap-1.5">
       <label htmlFor={`${idPrefix}-description`} className={labelClass}>Description</label>
-      <textarea id={`${idPrefix}-description`} rows={3} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} placeholder="E-bike the Congo-Nile trail, weave with the Impoza cooperative, and sleep in solar-powered homestays." className={`${inputClass} leading-relaxed`} required />
+      <textarea id={`${idPrefix}-description`} rows={3} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} placeholder="E-bike the Congo-Nile trail, weave with the Mpoza cooperative, and sleep in solar-powered homestays." className={`${inputClass} leading-relaxed`} required />
     </div>
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <div className="flex flex-col gap-1.5">

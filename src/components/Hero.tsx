@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { ArrowRight, Leaf, HelpCircle } from 'lucide-react';
+import community from '../../assets/images/community.jpeg';
 
 const Hero: React.FC = () => {
   return (
@@ -11,7 +12,7 @@ const Hero: React.FC = () => {
         <div className="absolute inset-0 bg-gradient-to-b from-obsidian/40 via-deep-green/60 to-deep-green z-10" />
         <img
           id="hero-bg-img"
-          src="https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=1920&q=80"
+          src={community}
           alt="Rwanda Highland Rainforest"
           className="w-full h-full object-cover scale-105 animate-[subtle-zoom_20s_infinite_alternate]"
         />
