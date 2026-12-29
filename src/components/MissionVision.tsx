@@ -25,7 +25,7 @@ const MissionVision: React.FC = () => {
                 Our Mission
               </h3>
               <p className="text-sm sm:text-base text-soft-beige/70 leading-relaxed font-light mt-4">
-                To co-create zero-emission organic corridors and direct community revenue systems in Rwanda. We build circular supply chains that convert nature-based tourism into continuous conservation wages, sovereign female empowerment, and habitat protection.
+              To restore ecosystems and reduce carbon emissions by empowering women and youth through green livelihoods, circular economies, and community centered carbon free tourism.
               </p>
             </div>
             
@@ -56,7 +56,7 @@ const MissionVision: React.FC = () => {
                 Our Vision
               </h3>
               <p className="text-sm sm:text-base text-soft-beige/70 leading-relaxed font-light mt-4">
-                A robust, sustainable, and climate-positive Rwanda where grassroots rural villages stand as sovereign, proud, and highly compensated guardians of critical tropical buffers, while introducing travelers to the sheer, quiet wonder of a carbon-free land.
+                A future where environmental restoration, community dignity, and low carbon living are seamlessly woven into everyday life.
               </p>
             </div>
 

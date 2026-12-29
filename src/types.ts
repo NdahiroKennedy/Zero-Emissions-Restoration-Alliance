@@ -9,6 +9,7 @@ export interface FocusArea {
   title: string;
   shortDescription: string;
   longDescription: string;
+  secondaryImage: string;
   icon: string;
   image: string;
   metrics: { label: string; value: string }[];
@@ -53,6 +54,9 @@ export interface Booking {
   // Set only when the traveler was signed in at booking time - lets them see
   // their own bookings on their profile. Absent for guest bookings.
   userId: string | null;
+  // Set only for bookings made from the Tourism page.
+  packageId: string | null;
+  travelers: number | null;
 }
 
 export interface VolunteerApplication {
@@ -103,6 +107,23 @@ export interface Safari {
   description: string;
   duration: string;
   price: number;
+  guideId: string | null;
+  guideName: string | null;
+  createdAt: number | null;
+}
+
+// An admin-managed tourism package listed on the public /tourism page.
+// Booking one writes a regular `bookings` doc tagged with packageId.
+export interface TourismPackage {
+  id: string;
+  title: string;
+  location: string;
+  duration: string;
+  price: number;
+  maxTravelers: number;
+  description: string;
+  highlights: string[];
+  imageUrl: string | null;
   guideId: string | null;
   guideName: string | null;
   createdAt: number | null;

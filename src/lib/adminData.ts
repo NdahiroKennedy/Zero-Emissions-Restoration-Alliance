@@ -25,6 +25,7 @@ import type {
   Safari,
   ScoreAttempt,
   SubmissionStatus,
+  TourismPackage,
   TravelClass,
   VolunteerApplication,
 } from '../types';
@@ -49,13 +50,17 @@ export async function createBooking(input: {
   guideId?: string | null;
   guideName?: string | null;
   userId?: string | null;
+  packageId?: string | null;
+  travelers?: number | null;
 }): Promise<void> {
   if (!db) throw new Error('Firebase is not configured.');
-  const { userId, guideId, guideName, ...rest } = input;
+  const { userId, guideId, guideName, packageId, travelers, ...rest } = input;
   await addDoc(collection(db, 'bookings'), {
     ...rest,
     ...(userId ? { userId } : {}),
     ...(guideId ? { guideId, guideName: guideName ?? null } : {}),
+    ...(packageId ? { packageId } : {}),
+    ...(travelers ? { travelers } : {}),
     status: 'pending' satisfies SubmissionStatus,
     createdAt: serverTimestamp(),
   });
@@ -251,6 +256,35 @@ export async function deleteSafari(id: string): Promise<void> {
   await deleteDoc(doc(db, 'safaris', id));
 }
 
+// --- Tourism packages (public read, admin write) ---
+
+export function subscribeToTourismPackages(onData: (rows: TourismPackage[]) => void): Unsubscribe {
+  if (!db) return () => {};
+  const q = query(collection(db, 'tourismPackages'), orderBy('createdAt', 'desc'), limit(LIST_LIMIT));
+  return onSnapshot(
+    q,
+    (snap) => onData(snap.docs.map((d: QueryDocumentSnapshot) => mapTourismPackage(d))),
+    (err) => console.warn('Could not load tourism packages (have the Firestore rules been deployed?)', err)
+  );
+}
+
+export type TourismPackageInput = Omit<TourismPackage, 'id' | 'createdAt'>;
+
+export async function createTourismPackage(input: TourismPackageInput): Promise<void> {
+  if (!db) throw new Error('Firebase is not configured.');
+  await addDoc(collection(db, 'tourismPackages'), { ...input, createdAt: serverTimestamp() });
+}
+
+export async function updateTourismPackage(id: string, input: TourismPackageInput): Promise<void> {
+  if (!db) throw new Error('Firebase is not configured.');
+  await updateDoc(doc(db, 'tourismPackages', id), { ...input });
+}
+
+export async function deleteTourismPackage(id: string): Promise<void> {
+  if (!db) throw new Error('Firebase is not configured.');
+  await deleteDoc(doc(db, 'tourismPackages', id));
+}
+
 // --- Projects (public read, admin write - drives the profile notification feed) ---
 
 export function subscribeToProjects(onData: (rows: Project[]) => void): Unsubscribe {
@@ -297,6 +331,26 @@ function mapBooking(d: QueryDocumentSnapshot): Booking {
     guideId: data.guideId ?? null,
     guideName: data.guideName ?? null,
     userId: data.userId ?? null,
+    packageId: data.packageId ?? null,
+    travelers: typeof data.travelers === 'number' ? data.travelers : null,
+  };
+}
+
+function mapTourismPackage(d: QueryDocumentSnapshot): TourismPackage {
+  const data = d.data();
+  return {
+    id: d.id,
+    title: data.title ?? '',
+    location: data.location ?? '',
+    duration: data.duration ?? '',
+    price: Number(data.price) || 0,
+    maxTravelers: Number(data.maxTravelers) || 1,
+    description: data.description ?? '',
+    highlights: Array.isArray(data.highlights) ? data.highlights.filter((h: unknown) => typeof h === 'string') : [],
+    imageUrl: data.imageUrl || null,
+    guideId: data.guideId ?? null,
+    guideName: data.guideName ?? null,
+    createdAt: toMillis(data),
   };
 }
 

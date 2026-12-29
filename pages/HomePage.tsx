@@ -16,8 +16,8 @@ const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   return (
     <>
       <Hero />
-      <ImpactCounter />
       <MissionVision />
+      <ImpactCounter />
       <PurposeProblemSolution onNavigate={onNavigate} />
       <Partnerships />
       <GetInvolved />

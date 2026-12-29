@@ -1,5 +1,12 @@
 import { FocusArea, TeamMember, Partner } from './types';
 import mpoza_hopes from '../assets/images/mpoza_hopes.png';
+import tree_planting from '../assets/images/tree_planting.jpeg';
+import woman_in_grass_dominated_fields from '../assets/images/woman_in_grass_dominated_fields.jpeg';
+import community_education from '../assets/images/community_education.jpeg';
+import capable_women from '../assets/images/capable_women.jpeg';
+import community from '../assets/images/community.jpeg';
+import eco_education from '../assets/images/eco_education.mp4';
+
 
 // Simple helper to provide beautiful environmental stock photos as fallback when local images are missing
 export const getSafeImage = (localPath: string, altTopic: string): string => {
@@ -21,115 +28,120 @@ export const getSafeImage = (localPath: string, altTopic: string): string => {
   return fallbackUrls[altTopic] || fallbackUrls.forest;
 };
 
+export const isVideoSrc = (src: string) => /\.(mp4|webm|ogg)(\?|#|$)/i.test(src);
+
 export const FOCUS_AREAS: FocusArea[] = [
-  {
-    id: 'biodiversity-restoration',
-    title: 'Biodiversity & Reforestation',
-    shortDescription: 'Planting native forests and coffee agroforestry with local farmers to lock in carbon and restore bird species.',
-    longDescription: 'Rwanda is blessed with rare, rich, hyper-endemic ecosystems. Deforestation and agricultural expansion have fragmented our wildlife. ZERA partners directly with smallholder coffee and subsistence farmers to establish biodiverse native tree buffers, wild bamboo corridors, and active fruit-bearing forest canopies. We pay farmers verified stipends for monitoring and caring for newly planted native species, turning land stewardship into an direct source of secure livelihood.',
-    icon: 'TreePine',
-    image: getSafeImage('/assets/images/woman-community.jpg', 'forest'),
-    metrics: [
-      { label: 'Trees Planted', value: '142,500+' },
-      { label: 'Farmers Engaged', value: '380+' },
-      { label: 'Survival Rate', value: '87.4%' },
-      { label: 'CO2 Sequestered/yr', value: '3,200 Tons' }
-    ],
-    projects: [
-      'Gishwati Buffer Zone Planting',
-      'Native Bamboo Canopy Corridors',
-      'The "Coffee-Shade" Agroforestry Scheme',
-      'Community Tree Nurseries'
-    ],
-    stories: [
-      {
-        author: 'Jacqueline Nyirabahutu',
-        role: 'Agroforester in Karongi District',
-        quote: 'By planting ZERA native shade trees among my bourbon coffee plants, my yield has increased due to moisture retention, and my children have school fees paid from the care-taking stipends ZERA contributes.'
-      }
-    ]
-  },
-  {
-    id: 'women-cooperatives',
-    title: 'Women-Led Cooperatives',
-    shortDescription: 'We empower Rwandan female weavers and cooperative coffee growers with continuous market links and fair wages.',
-    longDescription: 'Rwandan women are the cultural anchors and economic powerhouses of grassroots communities. ZERA links rural female associations (specializing in traditional Agaseke weaving, organic honey collection, and fair-trade coffee sorting) directly to global eco-tourists and ethical buyers. By organizing hands-on cultural workshops led directly by coop elders, travelers can learn the math and culture of weaving while purchasing high-quality items without middlemen.',
-    icon: 'Heart',
-    image: getSafeImage('/assets/images/woman-community.jpg', 'cooperative'),
-    metrics: [
-      { label: 'Active Women Earners', value: '320+' },
-      { label: 'Village Cooperatives', value: '6 Partners' },
-      { label: 'Avg Income Growth', value: '2.5x' },
-      { label: 'Children Educated', value: '540+' }
-    ],
-    projects: [
-      'Impoza Hopes Weaver Center',
-      'Yo Ki Ga Li Organic Weaving Studio',
-      'High-Altitude Honey Harvester Coop',
-      'Financial Literacy & Mobile Banking Training'
-    ],
-    stories: [
-      {
-        author: 'Betty Mukashema',
-        role: 'Founder of Impoza Hopes Cooperative',
-        quote: 'Before our alliance with ZERA, our beautiful weaving was a hobby that brought pennies. Today, we host global travelers in our weaving pavilion, we share our stories, and every weaver owns her own medical insurance card.'
-      }
-    ]
-  },
-  {
-    id: 'sustainable-tourism',
-    title: 'Carbon-Free Tourism',
-    shortDescription: 'Redesigning deep Rwandan safari adventures into fossil-fuel-free e-bike, walking, and paddling excursions.',
-    longDescription: 'Mass eco-tourism can sometimes run counter to raw nature. We have flipped the script. ZERA specializes in low-impact, premium carbon-free itineraries in Rwanda. Travelers cycle on modern eco-friendly e-bikes across the beautiful Congo Nile Trail, explore local community-crafted coffee walks, sleep in community homestays, and offset their unavoidable flights and commutes by planting their custom tree allocations with the rural farmers they stay with.',
-    icon: 'Bike',
-    image: getSafeImage('/assets/images/woman-community.jpg', 'bicycle'),
-    metrics: [
-      { label: 'Fossil-Free Journeys', value: '180+' },
-      { label: 'Miles Sailed / Pedalled', value: '45,000+' },
-      { label: 'Direct Local Payouts', value: '$84,000+' },
-      { label: 'Fossil Fuel Saved', value: '11,200 Litres' }
-    ],
-    projects: [
-      'The Congo-Nile Trail E-Cycling Eco-Tour',
-      'Locally Guided Organic Coffee Journeys',
-      'Musanze Low-Impact Homestays',
-      'Lake Kivu Silent Kayaking Trails'
-    ],
-    stories: [
-      {
-        author: 'Steven Shema',
-        role: 'ZERA Eco-Tourist & Tech Enthusiast',
-        quote: 'Riding through the endless mist-capped hills of Musanze on e-bikes without motor noise allowed us to hear the birds, greet remote children on equal footing, and plant 12 native mahogany trees ourselves.'
-      }
-    ]
-  },
-  {
-    id: 'community-education',
-    title: 'Community Eco-Education',
-    shortDescription: 'Teaching environmental stewardship, computer literacy, and hospitality guides in rural youth clusters.',
-    longDescription: 'Long-term environmental protection is impossible without local buy-in. ZERA invests deeply in the next generation. We resource local community hubs with sustainable tech, run interactive weekly youth eco-clubs focused on bird monitoring, native botany, and plastic reduction, and operate an intensive eco-guide training course which transforms raw passion into professional guiding careers.',
-    icon: 'GraduationCap',
-    image: getSafeImage('/assets/images/woman-community.jpg', 'educate'),
-    metrics: [
-      { label: 'Youth Clubs Founded', value: '14 Clubs' },
-      { label: 'Trained Eco-Guides', value: '48 Graduates' },
-      { label: 'Weekly Students', value: '850+' },
-      { label: 'Eco-Certifications', value: '120+' }
-    ],
-    projects: [
-      'The Musanze Community Learning Library',
-      'ZERA Junior Bird Guide Initiative',
-      'Village Digital English Workshops',
-      'Plastic-Free Village Campaigns'
-    ],
-    stories: [
-      {
-        author: 'Didier Bizimungu',
-        role: 'ZERA Lead Eco-Guide & Graduate',
-        quote: 'ZERA took me in during high school. I joined the eco-club, learned English, got guide training, and now I lead specialized bird tours. The income is paying my sister’s secondary boarding school.'
-      }
-    ]
-  }
+    {
+      id: 'biodiversity-restoration',
+      title: 'Biodiversity & Reforestation',
+      shortDescription: 'Planting native forests and coffee agroforestry with local farmers to lock in carbon and restore bird species.',
+      longDescription: 'Rwanda is blessed with rare, rich, hyper-endemic ecosystems. Deforestation and agricultural expansion have fragmented our wildlife. ZERA partners directly with smallholder coffee and subsistence farmers to establish biodiverse native tree buffers, wild bamboo corridors, and active fruit-bearing forest canopies. We pay farmers verified stipends for monitoring and caring for newly planted native species, turning land stewardship into an direct source of secure livelihood.',
+      icon: 'TreePine',
+      image: tree_planting,
+      secondaryImage: tree_planting,
+      metrics: [
+        { label: 'Trees Planted', value: '142,500+' },
+        { label: 'Farmers Engaged', value: '380+' },
+        { label: 'Survival Rate', value: '87.4%' },
+        { label: 'CO2 Sequestered/yr', value: '3,200 Tons' }
+      ],
+      projects: [
+        'Gishwati Buffer Zone Planting',
+        'Native Bamboo Canopy Corridors',
+        'The "Coffee-Shade" Agroforestry Scheme',
+        'Community Tree Nurseries'
+      ],
+      stories: [
+        {
+          author: 'Jacqueline Nyirabahutu',
+          role: 'Agroforester in Karongi District',
+          quote: 'By planting ZERA native shade trees among my bourbon coffee plants, my yield has increased due to moisture retention, and my children have school fees paid from the care-taking stipends ZERA contributes.'
+        }
+      ]
+    },
+    {
+      id: 'women-cooperatives',
+      title: 'Women-Led Cooperatives',
+      shortDescription: 'We empower Rwandan female weavers and cooperative coffee growers with continuous market links and fair wages.',
+      longDescription: 'Rwandan women are the cultural anchors and economic powerhouses of grassroots communities. ZERA links rural female associations (specializing in traditional Agaseke weaving, organic honey collection, and fair-trade coffee sorting) directly to global eco-tourists and ethical buyers. By organizing hands-on cultural workshops led directly by coop elders, travelers can learn the math and culture of weaving while purchasing high-quality items without middlemen.',
+      icon: 'Heart',
+      image: woman_in_grass_dominated_fields,
+      secondaryImage: capable_women,
+      metrics: [
+        { label: 'Active Women Earners', value: '320+' },
+        { label: 'Village Cooperatives', value: '6 Partners' },
+        { label: 'Avg Income Growth', value: '2.5x' },
+        { label: 'Children Educated', value: '540+' }
+      ],
+      projects: [
+        'Mpoza Hopes Community Center',
+        'Yo Ki Ga Li Organic Weaving Studio',
+        'High-Altitude Honey Harvester Coop',
+        'Financial Literacy & Mobile Banking Training'
+      ],
+      stories: [
+        {
+          author: 'Betty Mukashema',
+          role: 'Founder of Mpoza Hopes Cooperative',
+          quote: 'Before our alliance with ZERA, our beautiful weaving was a hobby that brought pennies. Today, we host global travelers in our weaving pavilion, we share our stories, and every weaver owns her own medical insurance card.'
+        }
+      ]
+    },
+    // {
+    //   id: 'sustainable-tourism',
+    //   title: 'Carbon-Free Tourism',
+    //   shortDescription: 'Redesigning deep Rwandan safari adventures into fossil-fuel-free e-bike, walking, and paddling excursions.',
+    //   longDescription: 'Mass eco-tourism can sometimes run counter to raw nature. We have flipped the script. ZERA specializes in low-impact, premium carbon-free itineraries in Rwanda. Travelers cycle on modern eco-friendly e-bikes across the beautiful Congo Nile Trail, explore local community-crafted coffee walks, sleep in community homestays, and offset their unavoidable flights and commutes by planting their custom tree allocations with the rural farmers they stay with.',
+    //   icon: 'Bike',
+    //   image: getSafeImage('/assets/images/woman-community.jpg', 'bicycle'),
+    //   metrics: [
+    //     { label: 'Fossil-Free Journeys', value: '180+' },
+    //     { label: 'Miles Sailed / Pedalled', value: '45,000+' },
+    //     { label: 'Direct Local Payouts', value: '$84,000+' },
+    //     { label: 'Fossil Fuel Saved', value: '11,200 Litres' }
+    //   ],
+    //   projects: [
+    //     'The Congo-Nile Trail E-Cycling Eco-Tour',
+    //     'Locally Guided Organic Coffee Journeys',
+    //     'Musanze Low-Impact Homestays',
+    //     'Lake Kivu Silent Kayaking Trails'
+    //   ],
+    //   stories: [
+    //     {
+    //       author: 'Steven Shema',
+    //       role: 'ZERA Eco-Tourist & Tech Enthusiast',
+    //       quote: 'Riding through the endless mist-capped hills of Musanze on e-bikes without motor noise allowed us to hear the birds, greet remote children on equal footing, and plant 12 native mahogany trees ourselves.'
+    //     }
+    //   ]
+    // },
+    {
+      id: 'community-education',
+      title: 'Community Eco-Education',
+      shortDescription: 'Teaching environmental stewardship, computer literacy, and hospitality guides in rural youth clusters.',
+      longDescription: 'Long-term environmental protection is impossible without local buy-in. ZERA invests deeply in the next generation. We resource local community hubs with sustainable tech, run interactive weekly youth eco-clubs focused on bird monitoring, native botany, and plastic reduction, and operate an intensive eco-guide training course which transforms raw passion into professional guiding careers.',
+      icon: 'GraduationCap',
+      image: community_education,
+      secondaryImage: eco_education,
+      metrics: [
+        { label: 'Youth Clubs Founded', value: '14 Clubs' },
+        { label: 'Trained Eco-Guides', value: '48 Graduates' },
+        { label: 'Weekly Students', value: '850+' },
+        { label: 'Eco-Certifications', value: '120+' }
+      ],
+      projects: [
+        'The Musanze Community Learning Library',
+        'ZERA Junior Bird Guide Initiative',
+        'Village Digital English Workshops',
+        'Plastic-Free Village Campaigns'
+      ],
+      stories: [
+        {
+          author: 'Didier Bizimungu',
+          role: 'ZERA Lead Eco-Guide & Graduate',
+          quote: 'ZERA took me in during high school. I joined the eco-club, learned English, got guide training, and now I lead specialized bird tours. The income is paying my sister’s secondary boarding school.'
+        }
+      ]
+    }
 ];
 
 export const TEAM_MEMBERS: TeamMember[] = [
@@ -194,14 +206,14 @@ export const TEAM_MEMBERS: TeamMember[] = [
 export const PARTNERS: Partner[] = [
   {
     id: 'impoza-hopes',
-    name: 'Impoza Hopes Weavers',
+    name: 'Mpoza Hopes Communities',
     logo: mpoza_hopes,
     description: 'An independent cooperative of 85+ female artisans weaving premium sisal and sweetgrass bowls and baskets.'
   },
-  {
-    id: 'yo-ki-ga-li',
-    name: 'Yo Ki Ga Li Studios',
-    logo: getSafeImage('/assets/images/partners/yo-ki-ga-li.png', 'partner2'),
-    description: 'A social-benefit workshop employing young widows in the creating of hand-dyed organic clothing and home fabrics.'
-  }
+  // {
+  //   id: 'yo-ki-ga-li',
+  //   name: 'Yo Ki Ga Li Studios',
+  //   logo: getSafeImage('/assets/images/partners/yo-ki-ga-li.png', 'partner2'),
+  //   description: 'A social-benefit workshop employing young widows in the creating of hand-dyed organic clothing and home fabrics.'
+  // }
 ];

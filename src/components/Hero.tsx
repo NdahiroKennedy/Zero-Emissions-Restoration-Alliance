@@ -2,16 +2,17 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { ArrowRight, Leaf, HelpCircle } from 'lucide-react';
+import community from '../../assets/images/community.jpeg';
 
 const Hero: React.FC = () => {
   return (
-    <section id="hero-section" className="on-media relative min-h-[92vh] flex items-center justify-center pt-24 overflow-hidden bg-obsidian">
+    <section id="hero-section" className="on-media relative min-h-[100vh] flex items-center justify-center pt-24 overflow-hidden bg-obsidian">
       {/* Background Graphic Overlay */}
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0 bg-gradient-to-b from-obsidian/40 via-deep-green/60 to-deep-green z-10" />
         <img
           id="hero-bg-img"
-          src="https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=1920&q=80"
+          src={community}
           alt="Rwanda Highland Rainforest"
           className="w-full h-full object-cover scale-105 animate-[subtle-zoom_20s_infinite_alternate]"
         />
@@ -27,9 +28,9 @@ const Hero: React.FC = () => {
           transition={{ duration: 0.8, delay: 0.1 }}
           className="font-serif text-4xl sm:text-6xl md:text-7xl font-semibold text-soft-beige tracking-tight leading-[1.1] max-w-4xl"
         >
-          The People and <br />
+          The People and Planet Way<br />
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-sand via-sage to-soft-beige italic font-medium">
-            Planet Way
+            {/* Planet Way */}
           </span>
         </motion.h1>
 
@@ -41,7 +42,8 @@ const Hero: React.FC = () => {
           transition={{ duration: 1, delay: 0.3 }}
           className="text-base sm:text-lg md:text-xl text-soft-beige/80 leading-relaxed max-w-2xl mt-6 font-light"
         >
-          We connect slow travelers, native forests, and local women-led cooperatives in Rwanda through regenerative, localized journeys that lock in carbon and fund community-owned livelihoods.
+          {/* We connect slow travelers, native forests, and local women-led cooperatives in Rwanda through regenerative, localized journeys that lock in carbon and fund community-owned livelihoods. */}
+          Sustainable tourism for nature restoration and strengthened local livelihoods.
         </motion.p>
 
         {/* Action Triggers */}
@@ -54,10 +56,10 @@ const Hero: React.FC = () => {
         >
           <Link
             id="hero-primary-cta"
-            to="/get-involved"
+            to="/tourism"
             className="px-8 py-3.5 bg-soft-beige hover:bg-white text-deep-green font-semibold tracking-tight rounded-none transition-all duration-300 flex items-center justify-center gap-2 shadow-xl active:scale-95 text-sm"
           >
-            Calculate Your Footprint & Offset <ArrowRight className="w-4 h-4 text-deep-green" strokeWidth={1.5} />
+            Start Your Zero Experience <ArrowRight className="w-4 h-4 text-deep-green" strokeWidth={1.5} />
           </Link>
           <Link
             id="hero-secondary-cta"

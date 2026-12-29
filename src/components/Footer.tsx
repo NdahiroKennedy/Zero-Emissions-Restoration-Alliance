@@ -72,7 +72,8 @@ const Footer: React.FC = () => {
             />
           </Link>
           <p className="text-sm text-soft-beige/75 leading-relaxed">
-            Connecting travelers, old-growth forests, and local village cooperative clusters in Rwanda through zero-emission, life-changing journeys giving back directly.
+            {/* Connecting travelers, old-growth forests, and local village cooperative clusters in Rwanda through zero-emission, life-changing journeys giving back directly. */}
+            Live and Travel Carbon Conscious
           </p>
         </div>
 
@@ -120,7 +121,8 @@ const Footer: React.FC = () => {
           <ul className="flex flex-col gap-3.5 text-sm text-soft-beige/80">
             <li className="flex gap-2.5 items-start">
               <MapPin className="w-5 h-5 text-sage shrink-0 mt-0.5" />
-              <span className="leading-tight">Musanze Eco-Hub, RN4 Highway, Volcanoes Region, Rwanda</span>
+              {/* <span className="leading-tight">Musanze Eco-Hub, RN4 Highway, Volcanoes Region, Rwanda</span> */}
+              <span className="leading-tight">Kigali, Rwanda</span>
             </li>
             <li className="flex gap-2.5 items-center">
               <Phone className="w-4 h-4 text-sage shrink-0" />
